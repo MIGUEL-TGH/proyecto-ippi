@@ -24,7 +24,7 @@ void setup() {
 
 void loop() {
   digitalWrite(pinLed, HIGH);  // enciende el LED
-  delay(1000);                 // espera 1000 milisegundos (1 segundo)
+  delay(2000);                 // espera 1000 milisegundos (1 segundo)
   digitalWrite(pinLed, LOW);   // apaga el LED
   delay(1000);
 }
