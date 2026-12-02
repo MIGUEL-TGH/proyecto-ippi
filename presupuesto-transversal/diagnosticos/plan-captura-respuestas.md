@@ -52,7 +52,8 @@ El C2 sigue después de cerrar el C1: piloto con los folios 1 a 4, y luego lotes
 | C2, piloto (folios 1 a 4) | Capturado el 2026-11-30 (filas 3 a 6 de `captura_C2`). Los folios por verificar están en `folios-por-revisar.md`. |
 | C2, lote 1 (folios 5 a 14) | Capturado el 2026-11-30 (filas 7 a 16 de `captura_C2`). Los folios por verificar están en `folios-por-revisar.md`. |
 | C2, lote 2 (folios 15 a 24) | Capturado el 2026-11-30 (filas 17 a 26 de `captura_C2`). Los folios por verificar están en `folios-por-revisar.md`. |
-| C2, lote 3 (folios 25 a 34) | Pendiente. Se empieza cuando el responsable lo indique. |
+| C2, lote 3 (folios 25 a 34) | Capturado el 2026-12-01 (filas 27 a 36 de `captura_C2`). Con este lote los 34 folios del C2 quedan capturados. Los folios por verificar están en `folios-por-revisar.md`. |
+| Cruce con la copia de revisión | Hecho el 2026-12-01: 49 celdas de la copia del responsable (`Y:`) aplicadas al original (ver "Cruce con la copia de revisión"). Los folios del C2 de los lotes 1 a 3 siguen por revisar. |
 
 ## Resultado del piloto (lote 0)
 
@@ -173,6 +174,38 @@ Cada folio se leyó a ojo completo (9 páginas) y se capturó **antes** de ver q
   - Texto en la línea de "Otro" sin marcar la casilla (16 y 17) y números escritos sobre un trazo previo (folio 24, edad: no se capturó).
 - **Contactos y nombres:** `registro` ya coincidía con lo visto (nombre en los 10 folios; contacto en los folios 15, 16, 20, 21 y 24). No se agregó nada a `datos_sensibles` y no se copió ningún dato personal ni ningún tema del Talón a `captura_C2`.
 - **Controles:** búsqueda de datos de `datos_sensibles` dentro de `captura_C1` y `captura_C2` sin coincidencias; `datos_sensibles` quedó igual; 0 errores de fórmula tras recalcular. La columna `revisar` marca D-00 con varias marcas (folios 16, 18, 23 y 24), E-01 sin orden (16, 23 y 24), B-06 con varias marcas (17), B-11 con más de 3 (17 y 24), D1-05 con más de 2 (23) y C-01 y C-02 con varias marcas (24).
+
+## Resultado del lote 3 del Cuestionario 2 (folios 25 a 34)
+
+Cada folio se leyó a ojo completo (9 páginas) y se capturó **antes** de ver qué decía la máquina. Se compararon 2,820 casillas (598 marcadas).
+
+- **La máquina dio 14 errores seguros**, todos casillas que sí traen marca: palomitas de un solo trazo largo o muy tenue cuyo arranque queda en el borde de la casilla y deja el interior vacío (folio 29: C-06, C-09 y D4-01; folio 32: B-09, D1-05 y D2-04; folio 33: C-05, C-08 y B-10), más la casilla "Solo" del primer renglón de B-10 del folio 25. Es la misma falla de los lotes anteriores. En los folios 26, 27, 28, 30, 31 y 34 no hubo errores seguros de la máquina.
+- **La máquina detectó dos errores míos, los dos en el folio 33:** E-04 "Productores" y E-07 "Sí" las había leído como vacías y la máquina las dio por marcadas con seguridad. Con el recorte de cada una vi que el trazo arranca en la casilla (E-04) y que hay una palomita dibujada sobre la casilla (E-07), y las corregí antes de escribir. Además cambié E-04 "Mujeres" a marcada (misma razón, lectura menos segura) y C-08 "No sabe" a no marcada (solo un trazo pequeño en la esquina). Los 82 desacuerdos y casillas dudosas se revisaron con un recorte de cada una; esas cuatro del folio 33 quedan en `folios-por-revisar.md`.
+- **Decisión:** el C2 se leyó completo a ojo en todos los lotes. En el piloto y los 3 lotes (9,588 casillas) la regla dio 23 errores seguros, así que no se justifica reducir la lectura a ojo con esta regla.
+- **Lo propio de estos folios:**
+  - Folios 25 a 27 de Santa Ana Teloxtoc (Tehuacán), 25 de noviembre; folios 28 a 34 de San Juan Atzingo y San Gabriel Chilac, 24 de noviembre.
+  - Varias personas marcaron más de lo permitido: B-11 con 7 y 5 opciones (folios 29 y 31), C-06 con 7 y 4 (29 y 33), C-09 con las 11 opciones (29), D-00 con dos casillas (29 y 31), D1-04 con varias opciones (29, 32 y 34, en el 34 contradictorias: "En cuaderno" y "No las lleva"), D1-05 con 3 (29).
+  - E-01 con palomitas o rayas sin número en 4 de los 10 folios (29, 32, 33 y 34) y con 4 prioridades numeradas en lugar de 3 (folio 31).
+  - Folio 29: la persona marcó casi todo en B-10, B-11, C-06, C-09 y D1; lectura menos segura en las casillas con solo el arranque del trazo.
+  - Folio 32: lápiz muy tenue en toda la hoja (marcas de tamaño muy pequeño dentro de las casillas de B-10).
+  - D5 la contestaron los folios 31 (preescolar, 28 estudiantes, 5 docentes, 5 computadoras que funcionan) y 32 (5 computadoras, ninguna funciona, sin nivel ni número de estudiantes); el folio 31 marcó "Docente o directivo" y "Cargo comunitario" a la vez y el 32 marcó "Artesanía".
+- **Contactos y nombres:** `registro` ya coincidía con lo visto (nombre en los 10 folios; teléfono en los folios 25, 27, 28, 29, 31, 32, 33 y 34; tema del Talón en 28, 29, 31, 32 y 34). No se agregó nada a `datos_sensibles` y no se copió ningún dato personal ni ningún tema del Talón a `captura_C2`.
+- **Controles:** `datos_sensibles` quedó igual; la búsqueda de datos sensibles en `captura_C1` y `captura_C2` solo encontró el nombre de la localidad "San Gabriel Chilac" (no es dato personal); 0 errores de fórmula tras recalcular. La columna `revisar` marca D-00 con varias marcas (29 y 31), B-11 con más de 3 (29 y 31), C-06 con más de 3 (29 y 33), C-09 con más de 3 (29), D1-04 con varias marcas (29, 32 y 34), D1-05 con más de 2 (29), E-01 sin orden (29, 32, 33 y 34) y E-01 con más de 3 órdenes (31).
+
+## Cierre del Cuestionario 2
+
+Los 34 folios del C2 están en `captura_C2` con estado `Capturado`. Con el C1 son 89 folios capturados en total. Siguen pendientes la revisión contra el PDF (al final, según `folios-por-revisar.md`) y el paso a `Revisado`, que pone el responsable.
+
+## Cruce con la copia de revisión (2026-12-01)
+
+Mientras se capturaban los lotes 1 a 3 del C2, el responsable hizo una copia del Excel en `Y:\Proyecto Diagnosticos\consentracion` y avanzó la revisión contra el PDF en esa copia. La copia traía el C1 completo y el piloto del C2; en `captura_C2` era idéntica al respaldo `concentracion-antes-c2-lote1.xlsx`. El 2026-12-01 se cruzó con el original de `diagnosticos-ti`:
+
+- **Método:** comparación celda por celda de las 7 hojas entre la copia y los respaldos de cada lote, para fijar la base común (el estado del original al momento de la copia) y separar lo que cambió el responsable de lo que se capturó después. Se aplicaron al original solo las celdas que cambió el responsable, y para cada una se comprobó que el original no la hubiera tocado (sin conflictos).
+- **Resultado:** 49 celdas aplicadas (20 en `captura_C1`, 29 en `datos_sensibles`); `captura_C2` quedó igual, con los lotes 1 a 3 intactos. Las demás hojas, los estilos y los 89 PDF son idénticos en ambos lados.
+- **Observaciones:** se reescribieron 15 notas de `observaciones_captura` del C1 que describían como dudoso algo que el responsable ya corrigió (por ejemplo "se deja sin capturar" donde ahora hay un valor).
+- **Controles:** 0 errores de fórmula tras recalcular; 55 de 55 folios del C1 y 34 de 34 del C2 en `Capturado`; la búsqueda de nombres y teléfonos de `datos_sensibles` (ya con las correcciones) en `captura_C1`, `captura_C2` y `registro` no encontró coincidencias reales.
+- **Respaldo previo al cruce:** `respaldos\concentracion-antes-cruce-copia-Y.xlsx`.
+- **Pendiente de la revisión:** los folios del C2 de los lotes 1 a 3 no estaban en la copia y siguen por revisar; ningún folio está en `Revisado`.
 
 ## Qué se hace en cada lote
 
