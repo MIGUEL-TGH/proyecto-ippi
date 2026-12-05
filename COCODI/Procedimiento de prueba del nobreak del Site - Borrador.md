@@ -4,7 +4,7 @@
 **Área responsable:** Subdirección de Desarrollo de Tecnologías de la Información (SDTI) / Departamento de Tecnologías de la Información
 **Referencia:** Plan de Recuperación ante Desastres (Acción 1.2), escenario E y Anexo E; Plan de Mejora de Infraestructura TIC (Acción 1.3)
 **Equipo probado:** nobreak Enson ENS-EA2150 (1,500 VA / 900 W) del Site
-**Fecha programada:** viernes 04/12/2026, después de las 18:00 h (para no afectar las actividades administrativas)
+**Fecha programada:** viernes 04/12/2026, una vez terminados todos los respaldos programados de esa noche (los de las 18:10 y 18:15 y, si ya están creadas, las tareas del SIG IN-TI de las 18:30, 18:40 y 19:00), para no afectar las actividades administrativas ni interrumpir un respaldo
 **Estatus:** Borrador para revisión
 
 ## 1. Objetivo
@@ -23,7 +23,7 @@ Medir cuánto tiempo sostiene el nobreak a los equipos del Site con su carga rea
 ## 3. Antes de la prueba
 
 1. El nobreak lleva conectado a la corriente varias horas y su pantalla marca la batería completa.
-2. Hay un respaldo del SIG IN-TI reciente y terminado, y no hay copias programadas durante la prueba. Nadie está actualizando el sistema.
+2. Hay un respaldo del SIG IN-TI reciente y terminado, y los respaldos programados de esa noche ya terminaron: no hay copias en curso ni programadas durante la prueba. Nadie está actualizando el sistema.
 3. Se avisó a la DAF y al personal que use el SIG IN-TI o las NAS después de las 18:00 h.
 4. **Software de apagado del nobreak:** confirmar que está instalado en el servidor, que el cable USB del nobreak está conectado al servidor y que el software detecta al nobreak. Anotar su nombre, versión y los valores configurados (apagar tras X minutos en batería o a Y % de batería).
 5. En ese software, confirmar que la opción de **apagar el nobreak (o su salida) después de apagar el sistema está desactivada**. Si estuviera activa, cortaría la energía del router y de las NAS de golpe.
@@ -47,7 +47,7 @@ Medir cuánto tiempo sostiene el nobreak a los equipos del Site con su carga rea
 
 ## 5. Etapa 2 — Apagado automático del servidor
 
-Se hace el mismo viernes solo si la batería ya recuperó al menos 90 %; si no, el siguiente día hábil después de las 18:00 h.
+Se hace el mismo viernes solo si la batería ya recuperó al menos 90 %; si no, el siguiente día hábil, después de que terminen los respaldos de las 18:10.
 
 1. Anotar los valores definitivos del software de apagado y configurar un disparo corto para la prueba (por ejemplo, apagar tras 2 minutos en batería).
 2. Confirmar el respaldo y que nadie usa el SIG IN-TI.
