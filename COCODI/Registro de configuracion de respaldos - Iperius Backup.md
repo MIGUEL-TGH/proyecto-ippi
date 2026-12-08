@@ -16,8 +16,9 @@
 | Equipo donde corre | Servidor del Site (Dell Vostro 3268, Windows 10 Pro 22H2) |
 | Tareas existentes al 01/12/2026 | «Archivos Dep_DRF», «nsarcii» y «xampp». Las tres terminaron con errores (30/11 y 01/12/2026): no pudieron crear su carpeta de destino en la red y no copiaron nada |
 | Destino principal | Carpeta compartida `respaldos` de la NAS de la SDTI (FILE-UDTI): cuenta exclusiva para respaldos, acceso público desactivado, papelera de reciclaje desactivada, cuota de 1000 GB |
-| Otros destinos previstos | NAS de la DAF (segunda copia, por crear) y SSD externo de 1 TB (copia semanal, cifrada y fuera del Site) |
+| Otros destinos previstos | NAS de la DAF (segunda copia, por crear) y SSD externo de 1 TB (copia semanal, fuera del Site; sin cifrar por decisión de la SDTI) |
 | Elementos de base de datos | La edición incluye elementos MySQL, SQL Server, PostgreSQL y Oracle, y no incluye Firebird |
+| Áreas usuarias | NSARCII y NSARCII2: Departamento de Recursos Financieros. SIG IN-TI: principalmente el Departamento de Factor Humano |
 | Notificaciones por correo | Sin configurar. Durante el monitoreo se revisa el registro cada día |
 
 **Estructura del destino** (`\\FILE-UDTI\respaldos`):
@@ -25,6 +26,8 @@
 Archivos\
 NSARCII\
 NSARCII2\
+NSARCII90-140\
+NSARCII90-140-anual\
 SIG_IN-TI\BD\
 SIG_IN-TI\Codigo\
 SIG_IN-TI\Config\
@@ -47,7 +50,7 @@ SIG_IN-TI\Multimedia\
 | Destinos | Ruta | `\\FILE-UDTI\respaldos\NSARCII` (un solo destino) | Confirmado |
 | Destinos | Tipo de copia de seguridad | «Crear una copia de seguridad completa y copiar siempre todos los archivos» | Confirmado |
 | Destinos | Número de copias | 60 (unas 12 semanas de lunes a viernes; unos 18 GB) | Confirmado |
-| Destinos | Compresión zip | Desactivada | Confirmado |
+| Destinos | Compresión zip | Activada desde el 07/12/2026 (antes desactivada) | Confirmado |
 | Destinos (pestaña «Opciones») | Utilice la siguiente cuenta de usuario para acceder a la red | Marcada, con una cuenta de acceso agregada en Iperius (su etiqueta y sus datos no se registran aquí); corresponde a la cuenta exclusiva de respaldos de la NAS | Confirmado |
 | Destinos (pestaña «Opciones») | No crear carpetas vacías durante la copia | Desmarcada, para que una restauración recupere la misma estructura de carpetas | Confirmado |
 | Destinos (pestaña «Opciones») | Eliminar siempre las carpetas vacías de este destino; carpeta de destino personalizada; Eject drive; Sincronización | Desmarcadas (Sincronización está deshabilitada) | Confirmado |
@@ -67,7 +70,7 @@ SIG_IN-TI\Multimedia\
 | Otros procesos | Programa o tarea posterior | Ninguno | Confirmado |
 | Resumen | Nombre y descripción | Nombre «NSARCII»; descripción en blanco (se sugiere «Copia de NSARCII: programa y reportes») | Por aplicar |
 
-**Verificación esperada en cada corrida:** 1,480 archivos copiados (el número puede variar si se generan reportes nuevos), 0 errores y tamaño de la copia igual al del origen.
+**Verificación esperada en cada corrida:** 1,480 archivos copiados (el número puede variar si se generan reportes nuevos), 0 errores. Con compresión zip, el archivo es menor que el origen e Iperius verifica su integridad.
 
 ### Tarea «NSARCII2» (configurada el 04/12/2026)
 
@@ -83,16 +86,47 @@ Misma configuración que «NSARCII» (tabla anterior), con estas diferencias: no
 
 **Pendiente:** repetir la comparación con el sistema cerrado (copia de las 18:15 contra `NSARCII2004`) y ver las pestañas Notificaciones, Otros procesos y Resumen.
 
+### Tarea «NSARCII90-140» (configurada el 07/12/2026)
+
+**Qué respalda:** los archivos de texto que el Departamento de Recursos Financieros genera desde NSARCII después de cerrar la contabilidad de cada mes, en carpetas por año. Se pueden volver a cargar en NSARCII (según la SDTI; falta documentar los pasos y probarlos). Tamaño al 07/12/2026: 439 MB.
+
+**Origen:** `\\192.168.1.10\NSARCII90-140` · **Destino:** `\\FILE-UDTI\respaldos\NSARCII90-140`
+
+Misma configuración que «NSARCII», con estas diferencias:
+
+| Concepto | Valor |
+|---|---|
+| Tipo y copias | Copia completa comprimida en zip, 52 copias (cada zip pesa unos 26 MiB; unos 1.4 GB en total). Confirmado en captura, igual que las opciones |
+| Horario | Configurado: mensual, día 5, 20:00. Recomendado: viernes, 13:00, porque los cierres recientes se generaron entre los días 10 y 17 y a las 20:00 la PC puede estar apagada (por decidir) |
+| Cada cierre de mes | Finanzas avisa; la SDTI ejecuta la tarea a mano, revisa el registro y pasa el zip al SSD externo |
+| Copia fija | El primer zip y el de cada ejercicio cerrado se copian a `respaldos\NSARCII90-140-anual`, fuera de la rotación, y al SSD externo |
+
+**Primera copia (07/12/2026, 17:21):** `NSARCII90-140001.zip`, 25.7 MiB, con 74 archivos (384.3 MiB sin comprimir) y CRC correcto en todos. Por carpeta: 2020, 12; 2022, 12; 2023, 12; 2024, 14; 2025, 13; 2026, 11. En 2024 no hay `M04D0001.TXT`: abril está en dos archivos («antes» y «después del cierre»), y hay un segundo de diciembre («después del reproceso»). En la copia, solo 2025 y 2026 tienen `M00`.
+
+**Cotejo con el origen (07/12/2026):** la SDTI copió la carpeta original a una unidad local: 87 archivos, 439.1 MiB. Los 74 del zip son idénticos (tamaño y CRC32). Solo falta **2021** (13 archivos, `M00` a `M12`, 54.8 MiB): existe en la PC de origen, pero no se ve por el recurso compartido.
+
+**Primera copia fija (07/12/2026, 18:04):** la carpeta completa, con 2021, quedó en `respaldos\NSARCII90-140-anual\2026-12-07`: 87 archivos, 439.1 MiB, idénticos a la copia local (SHA256). Fuera de la rotación de Iperius.
+
+**Carpeta 2021 (07/12/2026, 18:10):** la SDTI encontró la original protegida, la renombró `2021-V1` y creó una `2021` nueva con los datos. La nueva tiene los mismos permisos que 2022, y el recurso compartido `2021` de esa PC ya no aparece.
+
+**Segunda corrida (07/12/2026, 18:28), verificada:** `NSARCII90-140002.zip`, CRC correcto, 92 archivos: los 87 de datos son idénticos a la copia fija, con 2021 completa, y 5 son de las pruebas (cuatro capturas y un archivo de texto). `2021-V1` no se ve por la red y no se copia.
+
+La SDTI retiró del origen los 5 archivos de prueba (07/12/2026); la siguiente corrida debe traer 87 archivos.
+
+**Pendiente:** comprobar el horario; confirmar que el permiso del recurso es solo de lectura; pasar la copia fija al SSD externo; preguntar a finanzas por el `M00` de 2020 y de 2022 a 2024, y por cuál archivo de abril de 2024 es el válido.
+
 ### Respaldos del SIG IN-TI (propuesta del 04/12/2026)
 
 **Tamaños en el servidor (04/12/2026):** `C:\xampp` 6.58 GB; `htdocs\IPPI` (código) 663 MB; `htdocs\multimedia` 4.51 GB; base de datos 18.9 MB. Los demás proyectos y las versiones anteriores se movieron a `respaldos\xampp-5.6.32-htdocs` en la NAS de la SDTI, como histórico (unos 177 GiB: archivos .rar y 1.7 GB de volcados anteriores de MariaDB). Esa carpeta no tiene segunda copia.
 
 | Tarea | Origen | Destino (`\\FILE-UDTI\respaldos\SIG_IN-TI\...`) | Tipo y copias | Horario |
 |---|---|---|---|---|
-| «SIG-BD» | `C:\Respaldos\BD`: volcado completo de la base de datos con `Volcado-BD.bat` (que lanza `Volcado-BD.ps1`), que Iperius ejecuta antes de la copia | `BD` | Copia completa y actualización con archivos nuevos: se acumula un volcado por día; se conservan 90 días y se podan a mano | Lunes a viernes, 18:30 |
-| «SIG-Multimedia» | `C:\xampp\htdocs\multimedia` | `Multimedia` | Copia completa y luego actualización con archivos nuevos o modificados (una sola copia; el historial lo da la copia semanal de XAMPP) | Lunes a viernes, 18:40 |
-| «SIG-Codigo» | `C:\xampp\htdocs\IPPI` | `Codigo` | Copia completa, 12 copias | Manual, después de cada actualización del sistema |
-| «SIG-XAMPP» | `C:\xampp`, sin `mysql\data` (archivos vivos de la base de datos), sin registros ni temporales | `XAMPP` | Copia completa, 12 copias (unos 6.5 GB cada una) | Viernes, 19:00 |
+| «SIG-IN-TI-BD» | `C:\Respaldos\BD`: volcado completo de la base de datos con `Volcado-BD.bat` (que lanza `Volcado-BD.ps1`), que Iperius ejecuta antes de la copia | `BD` | Copia completa y actualización con archivos nuevos: se acumula un volcado por día; se conservan 90 días y se podan a mano. Antes se llamaba «BD-SIG-IN-TI» | Lunes a viernes, 18:20 |
+| «SIG-IN-TI-Multimedia» | `C:\xampp\htdocs\multimedia` | `Multimedia` | Desde el 07/12/2026, copia completa comprimida en zip (unos 4.5 GB, 2 a 3 minutos). Conserva 12 copias (unos 55 GB) | Lunes a viernes, 18:25 |
+| «SIG-IN-TI-Codigo» | `C:\xampp\htdocs\IPPI` | `Codigo` | Copia completa comprimida en zip, 12 copias (unos 344 MiB cada una, en `Codigo\SIG-IN-TI-Codigo\`) | Sábado, 06:00, y a mano antes y después de cada actualización del sistema |
+| «SIG-IN-TI-Multimedia-Semanal» | `C:\xampp\htdocs\multimedia` | `Multimedia` | Copia completa comprimida en zip, 12 copias (historial de la multimedia; unos 4.5 GB cada una) | Sábado, 07:00 |
+| «SIG-IN-TI-XAMPP» | `C:\xampp`, sin `mysql\data` (archivos vivos de la base de datos), `apache\logs`, `tmp`, `htdocs\IPPI` ni `htdocs\multimedia` | `XAMPP` | Copia completa comprimida en zip, 12 copias | Sábado, 10:00 |
+| «SIG-IN-TI-Config» | `apache\conf`, `php.ini`, `my.ini`, `phpMyAdmin\config.inc.php` y `C:\Respaldos\scripts` (sin `C:\Respaldos\config`, que contiene la contraseña) | `Config` | Copia completa en zip, 12 copias (156 KiB cada una) | Sábado, 06:30, y a mano tras cambiar un ajuste |
 
 Las tareas se escalonan porque una reseña indica que la versión gratuita de Iperius no corre varias copias a la vez. La base de datos no se copia como archivos con el servicio en marcha: se restaura desde el volcado.
 
@@ -134,9 +168,9 @@ Las tareas se escalonan porque una reseña indica que la versión gratuita de Ip
 | Fecha | Corrió a las 18:10 (sí/no) | Duración | Archivos copiados | Errores | Tamaño igual al origen | Observaciones |
 |---|---|---|---|---|---|---|
 | Jue 03/12/2026 (prueba manual, 17:15) | No aplica | — | 1,480 | 0 | Sí (308.0 MiB) | Completada correctamente. Revisada en la NAS: 1,480 archivos, 12 carpetas, ocho reportes recientes con el mismo tamaño y fecha que en el inventario |
-| Jue 03/12/2026 (primera programada, si el horario se guarda antes de las 18:10) | | | | | | |
-| Vie 04/12/2026 | | | | | | |
-| Lun 07/12/2026 | | | | | | |
+| Jue 03/12/2026 (primera programada) | No | — | — | — | — | No hubo corrida programada |
+| Vie 04/12/2026 | Sí | 40 s aprox. | 1,480 (`NSARCII002`) | 0 | Copia de 310.3 MiB (con reportes nuevos) | Corrió sola con Iperius abierto. NSARCII2 a las 18:15 (`NSARCII2004`: 1,495 archivos, 823.2 MiB) y el volcado de la base de datos a las 18:30 también correctos |
+| Lun 07/12/2026 | Sí | 2 min aprox. | 1,480 | 0 al verificar el zip | Sí: 310.3 MiB, mismos archivos que el 04/12 | Primer día en zip. Correctas además: NSARCII2 18:17 (1,495 archivos; de las 13 .FDB solo la de 2026 cambió desde el 04/12), base de datos 18:20 (6 bases, volcado completo) y multimedia 18:27 (9,571 archivos) |
 | Mar 08/12/2026 | | | | | | |
 | Mié 09/12/2026 | | | | | | |
 | Jue 10/12/2026 | | | | | | |
@@ -172,6 +206,30 @@ Las tareas se escalonan porque una reseña indica que la versión gratuita de Ip
 | 04/12/2026 | Con el archivo de opciones corregido, `mysqldump --all-databases` falla: «Table 'mysql.slave_master_info' doesn't exist in engine (1932)», una tabla InnoDB de la base de sistema de MariaDB. `Volcado-BD.ps1` se cambia para respaldar solo las bases de datos de usuario (las detecta con SHOW DATABASES, sin `mysql`, `information_schema`, `performance_schema` ni `sys`) o las indicadas con `-Bases`. La base de sistema `mysql` (usuarios y permisos) no queda en el volcado: hay que anotar en el Anexo D el usuario y las bases que usa el sistema. Se debe revisar si el volcado manual del 01/12/2026 con `--all-databases` quedó completo |
 | 04/12/2026 | Primera corrida real de `Volcado-BD.ps1` (17:49): OK, 6 bases (backup, ippi, phpmyadmin, scripts, share y test), 17.3 MiB. Antes, el intento de borrar desde phpMyAdmin las bases `backup`, `scripts` y `share` falló con el error 1010 («Directory not empty», error 41): hay archivos sueltos en la carpeta de datos que MariaDB no reconoce, otro indicio de que `mysql\data` mezcla archivos de versiones distintas. No se borran por ahora; se revisan después de verificar una restauración. Se agrega `Volcado-BD.bat` para que Iperius lo lance |
 | 04/12/2026 | Primera corrida de la tarea de Iperius «BD-SIG-IN-TI» (18:04): ejecutó `Volcado-BD.bat` y copió `C:\Respaldos\BD` a la NAS (`SIG_IN-TI\BD\BD-SIG-IN-TI\C\respaldos\BD\`: 3 volcados, 52.4 MiB). El volcado `bd_2026-12-04_1742.sql` (18.7 MB) es el **incompleto** del primer intento fallido y debe borrarse del servidor y de la NAS. En «Otros procesos» faltaba marcar «Esperar la finalización del proceso». `Volcado-BD.ps1` se corrige para borrar el volcado cuando falla o queda incompleto. El volcado manual del 01/12 ya no existe (`E:\Respaldos` está vacío); la carpeta `BD-MariaDB` del histórico contiene exportaciones por base hechas con phpMyAdmin el 03 y 04/12, entre ellas `ippi` (18.9 MiB, 12:22), que no terminan con la línea de mysqldump |
+| 07/12/2026 | Revisión de las corridas del viernes 04/12: las tres tareas programadas (NSARCII 18:10, NSARCII2 18:15 y BD-SIG-IN-TI 18:30) corrieron solas y terminaron correctamente, con Iperius abierto. Es la primera evidencia de que el horario funciona en esas condiciones. En la NAS sigue el volcado incompleto `bd_2026-12-04_1742.sql`. Las tareas antiguas «Archivos Dep_DRF» (corrió el 04/12) y «xampp» (30/11) siguen con errores. Pendiente: hash de las bases contra `NSARCII2004` |
+| 07/12/2026 | Se anota que NSARCII y NSARCII2 son respaldos del Departamento de Recursos Financieros y que el SIG IN-TI lo usa principalmente Factor Humano. El SSD externo no se cifrará (decisión de la SDTI). El hash de las bases se pospone porque finanzas ya usa el sistema; se hará contra la copia de esta noche, antes de que abran mañana. Se preparan las tareas «SIG-Multimedia», «SIG-Codigo» y «SIG-XAMPP» |
+| 07/12/2026 | Nuevos horarios, porque cada copia tarda menos de 2 minutos: NSARCII 18:10, NSARCII2 18:15 y BD-SIG-IN-TI 18:20. Se crean «SIG-Multimedia» y «SIG-Codigo»; a las 09:53 todavía no tienen copias en la NAS. El SSD externo se guarda en un lugar seguro. La siguiente prueba del nobreak sube a 20 minutos y se amplía en las posteriores hasta que la batería baje a dos barras |
+| 07/12/2026 | Primera copia de «SIG-IN-TI-Multimedia» (10:16 a 10:29): 9,565 archivos, 4.53 GiB, con la ruta de origen recreada dentro de la carpeta de la tarea. Horario: lunes a viernes, 18:25. Por corregir: desmarcar «Enviar notificaciones a la Consola Web» y «No crear carpetas vacías». La tarea de código no aparece en la lista de Iperius y su carpeta en la NAS está vacía. La tarea «Archivos Dep_DRF» ya no aparece en la lista. «BD-SIG-IN-TI» se renombró «SIG-IN-TI-BD», por lo que sus copias pasarán a una carpeta con el nombre nuevo |
+| 07/12/2026 | «SIG-IN-TI-Multimedia»: correcciones confirmadas en capturas (Consola Web y «No crear carpetas vacías» desmarcadas). Se define «SIG-IN-TI-Codigo»: copia completa con 12 copias, sin horario, a ejecutar antes y después de cada actualización del sistema |
+| 07/12/2026 | Horario de «SIG-IN-TI-Multimedia» (lunes a viernes, 18:25) y configuración de «SIG-IN-TI-Codigo» confirmados en capturas. La corrida de código de las 11:10 terminó «con errores»: en la NAS, `SIG-IN-TI-Codigo001` y `002` son idénticas entre sí (18,154 archivos, 2,874 carpetas, 663.79 MiB, la misma cifra que reporta Iperius). Falta identificar en el registro de Iperius qué elemento falló |
+| 07/12/2026 | Los dos errores son las carpetas `node_modules\.bin` de la biblioteca Vue (accesos directos de herramientas de npm, que el sistema no usa para funcionar). La NAS WD My Cloud no permite crear por red carpetas con ciertos nombres reservados, entre ellos `.bin` ([foro de WD](https://community.wd.com/t/folders-with-name-uploaded-are-invisible-mycloud-ex2-ultra/256939)); en la copia sí se crearon otras carpetas que empiezan con punto. La lista incluye también nombres como `uploaded` y `mirrored`. Propuesta: activar la compresión zip en «SIG-IN-TI-Codigo» y en «SIG-XAMPP», para que los nombres vayan dentro del archivo. Pendiente de aplicar y verificar |
+| 07/12/2026 | «SIG-IN-TI-Codigo» con zip (11:53): completada correctamente, con verificación de integridad de Iperius. Revisado en la NAS: `Codigo\SIG-IN-TI-Codigo\SIG-IN-TI-Codigo001.zip`, 344.3 MiB, 18,162 archivos (663.80 MiB sin comprimir), incluidos los 8 de las carpetas `.bin`; tres archivos de muestra se descomprimieron bien. Las copias anteriores sin comprimir (`SIG-IN-TI-Codigo001` y `002`, incompletas) quedan fuera de la rotación y pueden borrarse |
+| 07/12/2026 | Se definen los horarios semanales: código, sábado 06:00; XAMPP, sábado 10:00. Propuesta pendiente de confirmar: excluir también `htdocs\IPPI` y `htdocs\multimedia` de la copia de XAMPP y crear «SIG-IN-TI-Multimedia-Semanal» (completa en zip, 12 copias, sábado 07:00), para que la multimedia conserve historial. Por corregir en la tarea «xampp»: 12 copias en lugar de 1, confirmar la compresión zip y un solo destino, y renombrarla «SIG-IN-TI-XAMPP» |
+| 07/12/2026 | Se confirma la opción de las dos exclusiones. Verificado en capturas: «SIG-IN-TI-XAMPP» (exclusiones `mysql\data`, `apache\logs`, `tmp`, `htdocs\IPPI` y `htdocs\multimedia`; copia completa en zip con 12 copias; un solo destino; sábado 10:00) y «SIG-IN-TI-Codigo» (sábado 06:00). Pendiente crear «SIG-IN-TI-Multimedia-Semanal» y hacer una corrida manual de XAMPP |
+| 07/12/2026 | «SIG-IN-TI-Multimedia-Semanal» (12:49): zip de 4,584.7 MiB con 9,567 archivos. «SIG-IN-TI-XAMPP» (12:52): zip de 146.1 MiB con 7,243 archivos (484.2 MiB sin comprimir), sin código ni multimedia ni registros de Apache, y con `mysql\backup`, `apache\conf`, `php.ini`, `my.ini` y la configuración de phpMyAdmin. Las exclusiones de `mysql\data` y `tmp` no fueron completas: entraron los archivos sueltos de esas carpetas (entre ellos `ibdata1` y los registros de InnoDB, copiados en marcha, y 17 archivos de sesión). Al restaurar hay que vaciar `mysql\data` y usar `mysql\backup`. Propuesta pendiente: tarea «SIG-IN-TI-Config» |
+| 07/12/2026 | «SIG-IN-TI-Config» creada y ejecutada (13:09): zip de 156 KiB con 45 archivos, incluidos los cuatro de configuración, `apache\conf` y los scripts; no incluye la contraseña de la base de datos. «SIG-IN-TI-Multimedia» pasa a zip (13:10): `SIG-IN-TI-Multimedia001.zip`, 4,584.7 MiB, 9,567 archivos, con 1 copia (se propone 5). La copia anterior sin comprimir (carpeta `C`) queda sin actualizar y puede borrarse |
+| 07/12/2026 | «SIG-IN-TI-Config» confirmada para los sábados a las 06:30 y «SIG-IN-TI-Multimedia» con 12 copias. Revisión de los scripts del servidor: `Volcado-BD.ps1` es la segunda versión (sin `--all-databases`), pero no borra el volcado cuando falla; `Volcado-BD-v1.ps1` es la primera versión, la que fallaba. Pendiente: copiar la versión actual de `COCODI\scripts`, borrar la v1, la copia temporal en la raíz de `respaldos` y el volcado incompleto `bd_2026-12-04_1742.sql` |
+| 07/12/2026 | Verificado en capturas: el servidor tiene la versión actual de `Volcado-BD.ps1` (04/12 18:07), se borró la primera versión y en `C:\Respaldos\BD` ya no está el volcado incompleto (quedan los de las 17:49, 18:04 y 18:30 del 04/12). Pendiente borrar la carpeta anterior `BD-SIG-IN-TI` de la NAS después de verificar la corrida de las 18:20 |
+| 07/12/2026 | «NSARCII» y «NSARCII2» pasan a copia completa comprimida en zip (60 copias, sin cambios). La comparación de hash por carpeta ya no sirve: se agrega `Comparar-FDB.ps1`, que lee las bases .FDB dentro del último zip y las compara con el origen. Las carpetas anteriores sin comprimir quedan fuera de la rotación y se borran después de verificar el primer zip |
+| 07/12/2026 | Falta respaldar la carpeta `NSARCII90-140` de la PC de NSARCII, donde quedan los respaldos que el Departamento de Recursos Financieros genera desde el sistema en cada cierre de mes. No está incluida en las copias de NSARCII ni NSARCII2 y no figura como recurso compartido de esa PC. Pendiente: ruta exacta, tamaño y compartirla en solo lectura para el servidor. Propuesta: copia completa en zip a `respaldos\NSARCII90-140`, viernes a las 13:00 (son archivos ya generados; basta que la PC esté encendida) y a mano después de cada cierre |
+| 07/12/2026 | Formato de `NSARCII90-140` (capturas): carpetas por año (2020 y 2022 a 2026; no hay 2021) con archivos de texto `M00D0001.TXT` a `M12D0001.TXT` (2025: 13 archivos, unos 63 MiB; 2026: M00 a M10, unos 43 MiB). Varios meses tienen la misma fecha de escritura (todo 2025 en febrero de 2026; enero a junio de 2026 el 13/08), así que se reescriben o se generan en bloque. Recomendación: copiar la carpeta completa en zip con 52 copias semanales (en lugar de 12), guardar una copia fija de cada ejercicio cerrado fuera de la rotación y otra en el SSD externo. Por preguntar a Recursos Financieros: dónde está 2021 y si NSARCII puede volver a cargar estos archivos |
+| 07/12/2026 | La carpeta `NSARCII90-140` ya está compartida (439 MB). Confirmado por la SDTI: los archivos se pueden volver a cargar en NSARCII, finanzas los genera cada mes después de cerrar la contabilidad y avisará en cada cierre. Se define la tarea (sección 2). Pendiente: dónde están los respaldos de 2021 |
+| 07/12/2026 | «NSARCII90-140» creada y ejecutada (17:21): zip íntegro de 25.7 MiB con 74 archivos. Quedó programada mensual (día 5, 20:00) en lugar de semanal. Pendiente cotejar cantidad y tamaño con el origen |
+| 07/12/2026 | Cotejo contra una copia local de la carpeta original: los 74 archivos del zip son idénticos; falta la carpeta 2021 (13 archivos), que no se ve por el recurso compartido. Causa por confirmar en la PC de origen |
+| 07/12/2026 | La SDTI confirmó que el recurso apunta a la carpeta correcta. Desde la propia PC de origen se ven las siete carpetas, con 2021; desde otra PC, no. Por comparar los permisos de 2021 con los de 2022 y probar el acceso directo a 2021 desde el servidor. Las capturas muestran la interfaz de Windows 7 en esa PC (por confirmar con `winver`) |
+| 07/12/2026 | Primera copia fija de `NSARCII90-140`, con 2021, en `respaldos\NSARCII90-140-anual\2026-12-07`: 87 archivos verificados por SHA256 |
+| 07/12/2026 | La carpeta `2021` original se renombra `2021-V1` y se crea una nueva con los datos. Confirmado Windows 7 SP1 (6.1.7601) en la PC de origen; se agrega al 1.3. Pendiente repetir la corrida |
+| 07/12/2026 | Verificadas las cinco copias de la tarde (NSARCII90-140, NSARCII, NSARCII2, base de datos y multimedia): íntegras. 2021 ya entra en `NSARCII90-140`. Las carpetas antiguas sin comprimir quedan listas para borrarse |
 
 ---
 *Pendiente de validación técnica y visto bueno de la Subdirección de Desarrollo de Tecnologías de la Información.*

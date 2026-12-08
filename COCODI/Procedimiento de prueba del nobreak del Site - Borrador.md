@@ -4,7 +4,7 @@
 **Área responsable:** Subdirección de Desarrollo de Tecnologías de la Información (SDTI) / Departamento de Tecnologías de la Información
 **Referencia:** Plan de Recuperación ante Desastres (Acción 1.2), escenario E y Anexo E; Plan de Mejora de Infraestructura TIC (Acción 1.3)
 **Equipo probado:** nobreak Enson ENS-EA2150 (1,500 VA / 900 W) del Site
-**Fecha programada:** viernes 04/12/2026, una vez terminados todos los respaldos programados de esa noche (los de las 18:10 y 18:15 y, si ya están creadas, las tareas del SIG IN-TI de las 18:30, 18:40 y 19:00), para no afectar las actividades administrativas ni interrumpir un respaldo
+**Primera prueba:** viernes 04/12/2026. Todas las pruebas se hacen una vez terminados los respaldos programados del día, para no afectar las actividades administrativas ni interrumpir un respaldo
 **Estatus:** Borrador para revisión
 
 ## 1. Objetivo
@@ -36,7 +36,7 @@ Medir cuánto tiempo sostiene el nobreak a los equipos del Site con su carga rea
 3. Cada 2 minutos anotar el nivel de batería y la carga, y comprobar que el servidor, las NAS y el router siguen encendidos. Un aviso de Telegram del ventilador confirma que la placa y el internet siguen vivos.
 4. **Reconectar el nobreak a la pared** en cuanto ocurra lo primero de esto:
    - la batería llega a 50 % (o a la mitad de las barras);
-   - pasan 20 minutos;
+   - se cumple el tiempo previsto para esa prueba (15 minutos el 04/12/2026; 20 en la siguiente, y se amplía en las posteriores hasta que la batería baje a la mitad, dos de las cuatro barras);
    - suena la alarma de batería baja o de sobrecarga;
    - cualquier equipo se reinicia o falla.
 5. Anotar el tiempo total y el nivel final. Dejar que la batería se recargue.
@@ -64,7 +64,7 @@ Se hace el mismo viernes solo si la batería ya recuperó al menos 90 %; si no, 
 
 ## 7. Registro de la prueba
 
-**Fecha:** ________  **Personas:** ____________________  **Software de apagado (nombre y versión):** ____________________
+**Fecha:** 04/12/2026  **Personas:** ____________________  **Software de apagado (nombre y versión):** ____________________
 **Valores definitivos del software (antes de la prueba):** ____________________
 
 | Hora | Minuto | Batería | Carga (% o barras / W) | Observaciones |
@@ -80,17 +80,20 @@ Se hace el mismo viernes solo si la batería ya recuperó al menos 90 %; si no, 
 
 | Resultado | Valor |
 |---|---|
-| Tiempo total en batería y nivel final (Etapa 1) | |
-| Autonomía estimada A y autonomía de planeación (A × 0.7) | |
-| ¿El servidor se apagó solo de forma ordenada? ¿A los cuántos minutos? | |
-| ¿El servidor se encendió solo al volver la energía? | |
-| ¿Algún equipo falló o se reinició? | |
-| Valores definitivos del software restaurados | Sí / No |
+| Tiempo total en batería y nivel final (Etapa 1) | 15 minutos seguidos; 4 de 4 barras (sin descenso) |
+| Autonomía estimada A y autonomía de planeación (A × 0.7) | No calculable, porque no se perdió ninguna barra. Comprobado: al menos 15 minutos |
+| ¿El servidor se apagó solo de forma ordenada? ¿A los cuántos minutos? | No se probó (Etapa 2 pendiente) |
+| ¿El servidor se encendió solo al volver la energía? | No se probó |
+| ¿Algún equipo falló o se reinició? | Sin incidentes reportados |
+| Valores definitivos del software restaurados | No aplica (no se modificaron) |
+
+El indicador de cuatro barras es poco preciso: una batería de este tipo conserva el voltaje al principio de la descarga, así que «sin descenso» no significa que no se haya gastado nada. La autonomía total es de al menos 15 minutos, pero no se conoce.
 
 ## 8. Qué se hace con los resultados
 
 - La autonomía de planeación sustituye el dato pendiente del escenario E del DRP (Acción 1.2) y de la fila de respaldo eléctrico del Plan de Mejora (Acción 1.3).
 - Si la autonomía de planeación no alcanza para apagar con orden las NAS y el servidor, o si el servidor no se apaga solo, se registra como mejora prioritaria en el 1.3. Hoy las NAS no reciben la orden de apagado del nobreak; se pueden valorar opciones como conectar una NAS al nobreak por USB (el fabricante documenta ese modo) o un nobreak con tarjeta de red.
+- La siguiente prueba sube a 20 minutos y las posteriores se amplían hasta que la batería baje a dos barras. Con ese dato se revisa el momento propuesto para apagar las NAS (hoy, a los 10 minutos sin energía).
 - Se programa la siguiente prueba a los seis meses (periodicidad semestral del DRP) y tras cualquier cambio de baterías o de equipos conectados.
 
 ---
