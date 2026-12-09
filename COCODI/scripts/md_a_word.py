@@ -151,6 +151,7 @@ while i < len(lineas):
         p = parrafo(despues=2, alinear=WD_ALIGN_PARAGRAPH.JUSTIFY)
         f = p.paragraph_format
         f.left_indent, f.first_line_indent = Cm(0.65 + 0.65 * nivel), Cm(-0.5)
+        f.keep_with_next = m.group(3).endswith(':')   # la viñeta que introduce una lista no se queda sola al fondo de la hoja
         f.tab_stops.add_tab_stop(Cm(0.65 + 0.65 * nivel))
         texto(p, marca + '\t' + m.group(3))
     elif l.startswith('**') and ':**' in l:
