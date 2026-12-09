@@ -16,7 +16,7 @@
 | Equipo donde corre | Servidor del Site (Dell Vostro 3268, Windows 10 Pro 22H2) |
 | Tareas existentes al 01/12/2026 | «Archivos Dep_DRF», «nsarcii» y «xampp». Las tres terminaron con errores (30/11 y 01/12/2026): no pudieron crear su carpeta de destino en la red y no copiaron nada |
 | Destino principal | Carpeta compartida `respaldos` de la NAS de la SDTI (FILE-UDTI): cuenta exclusiva para respaldos, acceso público desactivado, papelera de reciclaje desactivada, cuota de 1000 GB |
-| Otros destinos previstos | NAS de la DAF (segunda copia, por crear) y SSD externo de 1 TB (copia semanal, fuera del Site; sin cifrar por decisión de la SDTI) |
+| Otros destinos previstos | NAS de la DAF (segunda copia, por crear) y un disco externo (copia semanal, fuera del Site; sin cifrar por decisión de la SDTI) con `COCODI\scripts\Copiar-a-SSD.ps1`. Desde el 08/12/2026 es un SSD Seagate de 480 GB (NTFS, etiqueta `RESPALDOS-IPPI`), **provisional**; el de 1 TB anterior no conserva los datos grabados y no se usa |
 | Elementos de base de datos | La edición incluye elementos MySQL, SQL Server, PostgreSQL y Oracle, y no incluye Firebird |
 | Áreas usuarias | NSARCII y NSARCII2: Departamento de Recursos Financieros. SIG IN-TI: principalmente el Departamento de Factor Humano |
 | Notificaciones por correo | Sin configurar. Durante el monitoreo se revisa el registro cada día |
@@ -84,7 +84,9 @@ Misma configuración que «NSARCII» (tabla anterior), con estas diferencias: no
 
 **Comparación del hash SHA256 (04/12/2026, con el sistema en uso):** 11 de las 13 bases (2014 a 2024) son idénticas en origen y copia. Las de 2025 y 2026, que son las activas, coinciden en fecha y tamaño pero no en hash: o se escribió en ellas después de la copia (`NSARCII2003`, 13:19), o la copia las tomó con el sistema en uso. Con el sistema en uso no se puede distinguir.
 
-**Pendiente:** repetir la comparación con el sistema cerrado (copia de las 18:15 contra `NSARCII2004`) y ver las pestañas Notificaciones, Otros procesos y Resumen.
+**Comparación del 08/12/2026 (mañana) contra la copia del 07/12 a las 18:17 (`Comparar-FDB.ps1`):** 12 de las 13 bases (2014 a 2025) son idénticas en contenido. La de 2026 difiere en fecha y hash: en la copia su última escritura es del 07/12 a las 18:03, y el origen cambió después. No es concluyente, porque no se comparó justo al terminar la copia.
+
+**Pendiente:** repetir la comparación el 08/12 a las 18:20, justo después de la copia y dentro del horario en que no se usa el sistema; ver las pestañas Notificaciones, Otros procesos y Resumen.
 
 ### Tarea «NSARCII90-140» (configurada el 07/12/2026)
 
@@ -113,11 +115,11 @@ Misma configuración que «NSARCII», con estas diferencias:
 
 La SDTI retiró del origen los 5 archivos de prueba (07/12/2026); la siguiente corrida debe traer 87 archivos.
 
-**Pendiente:** comprobar el horario; confirmar que el permiso del recurso es solo de lectura; pasar la copia fija al SSD externo; preguntar a finanzas por el `M00` de 2020 y de 2022 a 2024, y por cuál archivo de abril de 2024 es el válido.
+**Pendiente:** comprobar el horario; confirmar que el permiso del recurso es solo de lectura; preguntar a finanzas por el `M00` de 2020 y de 2022 a 2024, y por cuál archivo de abril de 2024 es el válido.
 
 ### Respaldos del SIG IN-TI (propuesta del 04/12/2026)
 
-**Tamaños en el servidor (04/12/2026):** `C:\xampp` 6.58 GB; `htdocs\IPPI` (código) 663 MB; `htdocs\multimedia` 4.51 GB; base de datos 18.9 MB. Los demás proyectos y las versiones anteriores se movieron a `respaldos\xampp-5.6.32-htdocs` en la NAS de la SDTI, como histórico (unos 177 GiB: archivos .rar y 1.7 GB de volcados anteriores de MariaDB). Esa carpeta no tiene segunda copia.
+**Tamaños en el servidor (04/12/2026):** `C:\xampp` 6.58 GB; `htdocs\IPPI` (código) 663 MB; `htdocs\multimedia` 4.51 GB; base de datos 18.9 MB. Los demás proyectos y las versiones anteriores se movieron a `respaldos\xampp-5.6.32-htdocs` en la NAS de la SDTI, como histórico (unos 177 GiB: archivos .rar y 1.7 GB de volcados anteriores de MariaDB). Desde el 08/12/2026 tiene una segunda copia en el SSD externo (ver historial).
 
 | Tarea | Origen | Destino (`\\FILE-UDTI\respaldos\SIG_IN-TI\...`) | Tipo y copias | Horario |
 |---|---|---|---|---|
@@ -183,6 +185,8 @@ Las tareas se escalonan porque una reseña indica que la versión gratuita de Ip
 
 ## 6. Historial de cambios
 
+> **Corrección del 08/12/2026:** las anotaciones del 04/12 que dan el histórico por copiado en el SSD externo ya no son válidas. Aquella revisión comparó solo tamaño y fecha, no el contenido.
+
 | Fecha | Cambio |
 |---|---|
 | 03/12/2026 | Se crea el registro. Se define la tarea «NSARCII» (una carpeta de origen, un destino, copia completa con 60 copias, de lunes a viernes a las 8:50) |
@@ -230,6 +234,10 @@ Las tareas se escalonan porque una reseña indica que la versión gratuita de Ip
 | 07/12/2026 | Primera copia fija de `NSARCII90-140`, con 2021, en `respaldos\NSARCII90-140-anual\2026-12-07`: 87 archivos verificados por SHA256 |
 | 07/12/2026 | La carpeta `2021` original se renombra `2021-V1` y se crea una nueva con los datos. Confirmado Windows 7 SP1 (6.1.7601) en la PC de origen; se agrega al 1.3. Pendiente repetir la corrida |
 | 07/12/2026 | Verificadas las cinco copias de la tarde (NSARCII90-140, NSARCII, NSARCII2, base de datos y multimedia): íntegras. 2021 ya entra en `NSARCII90-140`. Las carpetas antiguas sin comprimir quedan listas para borrarse |
+| 08/12/2026 | Primera corrida de `Copiar-a-SSD.ps1` (21 minutos): 26 archivos no llegaron idénticos. Verificación posterior leyendo directo del disco: los que habían pasado tampoco coinciden; en el histórico, 7 de 17 archivos difieren en muestras y los 19 de `BD-MariaDB` no están. La NAS está bien (87 archivos anuales coinciden con las huellas del zip del 07/12). El SSD (se identifica como «SSD 3.0», sin marca) no debe usarse. El script se corrige para verificar sin la memoria de Windows y revisar la copia anterior |
+| 08/12/2026 | La SDTI eliminó `2021-V1` después de copiar su contenido a `2021`. Los 13 archivos de la `2021` nueva (zip 002) coinciden con la copia anual, hecha antes y por otra vía, así que el contenido se da por bueno |
+| 08/12/2026 | SSD provisional Seagate de 480 GB (`RESPALDOS-IPPI`). Primera copia con `Copiar-a-SSD.ps1` (13 minutos, 0 avisos, 0 errores): 8 respaldos y 87 archivos de la copia anual. Después de desconectarlo y reconectarlo, los 95 archivos coinciden con la NAS por SHA256. La unidad lee a unos 22 MB/s (velocidad de USB 2.0). El script guarda ahora en `verificacion.csv` la huella del original. Falta el histórico `xampp-5.6.32-htdocs` |
+| 08/12/2026 | El histórico `xampp-5.6.32-htdocs` queda copiado en el SSD externo (18:09): 36 archivos, 176.59 GiB, 0 errores. Cada archivo se verificó por SHA256 releyendo el SSD sin la memoria de Windows y con una segunda lectura de la NAS; las huellas están en `E:\Respaldos\historico\verificacion.csv`. La copia se interrumpió dos veces (reinicio de Visual Studio Code y un corte momentáneo de la NAS a las 15:59) y se reanudó sin perder lo verificado. Pendiente comprobarlo después de desconectar y reconectar el disco |
 
 ---
 *Pendiente de validación técnica y visto bueno de la Subdirección de Desarrollo de Tecnologías de la Información.*
