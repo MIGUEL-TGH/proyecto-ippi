@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 10 · P13 Servo: posición y barrido (con los rieles) 55 · P14 Servo controlado con la perilla 35 · cierre 10 · holgura 10. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P13_servo_barrido/` · `P14_servo_perilla/` · soluciones de retos: `P13_rango_45_135/`, `P13_saludo/`, `P14_servo_limitado/` y `P14_servo_invertido/`
+**Sketches:** `curso-arduino/sketches/S07-001-P13_servo_barrido/` · `S07-002-P14_servo_perilla/` · soluciones de retos: `S07-003-P13_rango_45_135/`, `S07-004-P13_saludo/`, `S07-005-P14_servo_limitado/` y `S07-006-P14_servo_invertido/`
 **Ideas nuevas de la sesión:** un **servo** va a un **ángulo** que se le pide (no da vueltas libres); se le habla con **pulsos** y una **librería** (`Servo`) se encarga; el protoboard se usa para **repartir 5 V y GND** con sus rieles. Es la primera sesión del segundo día de la visita 2 (con la Sesión 8, termina con la barrera automática). **El kit llega desarmado del día anterior.**
 
 ## Cómo leer los diagramas de esta sesión
@@ -82,7 +82,7 @@ El protoboard queda **vacío**: solo sus rieles reparten la energía. Los cables
 
 ### Código
 
-Abre `curso-arduino/sketches/P13_servo_barrido/P13_servo_barrido.ino` (**Archivo → Abrir**) y sube.
+Abre `curso-arduino/sketches/S07-001-P13_servo_barrido/S07-001-P13_servo_barrido.ino` (**Archivo → Abrir**) y sube.
 
 ```cpp
 #include <Servo.h>
@@ -133,8 +133,8 @@ void loop() {
 ### Modifica (retos)
 
 1. **Básico:** cambia el `delay(15)` y observa la velocidad.
-2. **Medio:** que el servo vaya **solo de 45 a 135 grados**. *Solución del instructor: `sketches/P13_rango_45_135/` (los límites son constantes con nombre).*
-3. **Desafío:** pega una **bandera de papel** al brazo y haz que **salude** (tres vaivenes cortos y descanso). *Solución del instructor: `sketches/P13_saludo/`.*
+2. **Medio:** que el servo vaya **solo de 45 a 135 grados**. *Solución del instructor: `sketches/S07-003-P13_rango_45_135/` (los límites son constantes con nombre).*
+3. **Desafío:** pega una **bandera de papel** al brazo y haz que **salude** (tres vaivenes cortos y descanso). *Solución del instructor: `sketches/S07-004-P13_saludo/`.*
 
 ### Rompe y arregla
 
@@ -193,7 +193,7 @@ La **perilla** decide el ángulo del servo: es la misma conversión de la Sesió
 
 ### Código
 
-Abre `curso-arduino/sketches/P14_servo_perilla/P14_servo_perilla.ino`.
+Abre `curso-arduino/sketches/S07-002-P14_servo_perilla/S07-002-P14_servo_perilla.ino`.
 
 ```cpp
 void loop() {
@@ -213,8 +213,8 @@ El servo **sigue** a la perilla: al girarla, el brazo se mueve al ángulo corres
 
 ### Modifica (retos)
 
-1. **Básico:** que el movimiento quede limitado entre **30 y 150 grados**. *Solución del instructor: `sketches/P14_servo_limitado/` (también muestra el ángulo en el Monitor Serie).*
-2. **Medio:** que el servo se mueva **al revés** respecto a la perilla. Pista: `map(lectura, 0, 1023, 180, 0)`. *Solución del instructor: `sketches/P14_servo_invertido/`.*
+1. **Básico:** que el movimiento quede limitado entre **30 y 150 grados**. *Solución del instructor: `sketches/S07-005-P14_servo_limitado/` (también muestra el ángulo en el Monitor Serie).*
+2. **Medio:** que el servo se mueva **al revés** respecto a la perilla. Pista: `map(lectura, 0, 1023, 180, 0)`. *Solución del instructor: `sketches/S07-006-P14_servo_invertido/`.*
 3. **Desafío:** que la perilla controle la **velocidad del barrido** de P13: el `delay` entre un grado y el siguiente cambia con la perilla, por ejemplo de 2 a 30 ms con `map`.
 
 ### Rompe y arregla
@@ -265,7 +265,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | P14: ¿qué ángulo marca la perilla en el centro de su giro? ¿Llega a 0 y a 180? | |
 | P14: ¿el servo «baila» con la perilla quieta? ¿Cuánto? | |
 | ¿Se comprueba que con `map(…, 0, 360)` el servo se queda en 180 en la segunda mitad? | |
-| ¿Funcionan `P13_rango_45_135`, `P13_saludo`, `P14_servo_limitado` y `P14_servo_invertido`? ¿Qué ajustarías? | |
+| ¿Funcionan `S07-003-P13_rango_45_135`, `S07-004-P13_saludo`, `S07-005-P14_servo_limitado` y `S07-006-P14_servo_invertido`? ¿Qué ajustarías? | |
 | Si usaste el plan B del módulo de fuente: ¿qué pasó? | |
 | Dudas o errores que tuviste | |
 | Foto del circuito armado | |

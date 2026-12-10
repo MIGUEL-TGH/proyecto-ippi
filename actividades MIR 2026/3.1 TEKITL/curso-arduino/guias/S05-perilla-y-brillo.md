@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** Paso 0 LED en el pin 9 (repaso) 10 · idea 10 · P09 La perilla y los números 25 · P09a La perilla como gráfica 10 · P10a PWM a mano 15 · P10 Perilla y brillo (con retos) 40 · cierre 10. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P02_led_parpadeo/` (Paso 0) · `P09_perilla_serie/` · `P09a_perilla_plotter/` · `P10a_pwm_a_mano/` · `P10_perilla_brillo/` · soluciones de retos: `P10_brillo_invertido/`, `P10_solo_pasada_la_mitad/`, `P10_rango_20_200/` y `P10_led_respira/`
+**Sketches:** `curso-arduino/sketches/S01-001-P02_led_parpadeo/` (Paso 0) · `S05-001-P09_perilla_serie/` · `S05-002-P09a_perilla_plotter/` · `S05-003-P10a_pwm_a_mano/` · `S05-004-P10_perilla_brillo/` · soluciones de retos: `S05-005-P10_brillo_invertido/`, `S05-006-P10_solo_pasada_la_mitad/`, `S05-007-P10_rango_20_200/` y `S05-008-P10_led_respira/`
 **Ideas nuevas de la sesión:** hasta hoy todo era **sí o no** (`HIGH` o `LOW`). Hoy el Arduino **lee valores intermedios** (`analogRead`, de 0 a 1023) y **da brillos intermedios** (`analogWrite`, con PWM). Entre las dos cosas se aprende a **cambiar de escala** con `map` y a **ver una señal como gráfica**. Es la primera sesión de la visita 2; el mismo día sigue la Sesión 6 (el sensor de luz usa la misma idea).
 **Si el tiempo se acorta:** P09a (la gráfica) y P10a (PWM a mano) son ampliaciones. Sin ellas la sesión cabe en 95 minutos: la gráfica se enseña en 5 minutos con el instructor y el PWM se explica con el diagrama `P10_pwm.png`.
 
@@ -54,7 +54,7 @@ Es el **repaso práctico** con que empieza cada visita: reconstruir un circuito 
 
 Si pusiste las piezas en otros agujeros, el criterio es el mismo: el pin 9 llega a la resistencia, la resistencia a la pata larga y la pata corta a GND.
 
-**Código.** Abre `curso-arduino/sketches/P02_led_parpadeo/P02_led_parpadeo.ino`, haz **Archivo → Guardar como…** (por ejemplo `Paso0_led_pin9`) y cambia la primera línea: `int pinLed = 8;` por `int pinLed = 9;`. Sube: el LED parpadea. Si no parpadea, es el mismo fallo de siempre: el cable sigue en el pin 8 o el número del código no es el del cable.
+**Código.** Abre `curso-arduino/sketches/S01-001-P02_led_parpadeo/S01-001-P02_led_parpadeo.ino`, haz **Archivo → Guardar como…** (por ejemplo `Paso0_led_pin9`) y cambia la primera línea: `int pinLed = 8;` por `int pinLed = 9;`. Sube: el LED parpadea. Si no parpadea, es el mismo fallo de siempre: el cable sigue en el pin 8 o el número del código no es el del cable.
 
 **Pregunta de arranque (pizarrón).** *«Este LED tiene dos estados: prendido o apagado. ¿Cómo haríamos que brille a medias?»* Se deja sin contestar hasta P10.
 
@@ -121,7 +121,7 @@ Los cables de A0 y de 5 V **rodean la placa por la derecha**, porque esos pines 
 
 ### Código
 
-Abre `curso-arduino/sketches/P09_perilla_serie/P09_perilla_serie.ino`, sube y abre el **Monitor Serie** a **9600 baudios**.
+Abre `curso-arduino/sketches/S05-001-P09_perilla_serie/S05-001-P09_perilla_serie.ino`, sube y abre el **Monitor Serie** a **9600 baudios**.
 
 ```cpp
 void loop() {
@@ -212,7 +212,7 @@ Lo que el Arduino escribe también se puede **dibujar**. El **Serial Plotter** h
 
 ### Código
 
-No hay nada nuevo que conectar: es el mismo circuito de P09. Abre `curso-arduino/sketches/P09a_perilla_plotter/P09a_perilla_plotter.ino`, sube, **cierra el Monitor Serie** y abre **Herramientas → Serial Plotter** (a 9600).
+No hay nada nuevo que conectar: es el mismo circuito de P09. Abre `curso-arduino/sketches/S05-002-P09a_perilla_plotter/S05-002-P09a_perilla_plotter.ino`, sube, **cierra el Monitor Serie** y abre **Herramientas → Serial Plotter** (a 9600).
 
 ```cpp
 Serial.print("Min:0,Max:1023,Lectura:");
@@ -263,7 +263,7 @@ Lo mismo que en P09: el **LED del pin 9** y el **potenciómetro en A0**. No hay 
 
 ### Código
 
-Abre `curso-arduino/sketches/P10a_pwm_a_mano/P10a_pwm_a_mano.ino`, sube y gira la perilla.
+Abre `curso-arduino/sketches/S05-003-P10a_pwm_a_mano/S05-003-P10a_pwm_a_mano.ino`, sube y gira la perilla.
 
 ```cpp
 const int PERIODO_MS = 1000;      // duración de un ciclo completo
@@ -343,7 +343,7 @@ La perilla (entrada analógica, A0) controla el brillo del LED (salida PWM, pin 
 
 ### Código: dos cosas nuevas
 
-Abre `curso-arduino/sketches/P10_perilla_brillo/P10_perilla_brillo.ino`. Si vas a modificarlo, **Archivo → Guardar como…** con otro nombre (un solo `.ino` por carpeta).
+Abre `curso-arduino/sketches/S05-004-P10_perilla_brillo/S05-004-P10_perilla_brillo.ino`. Si vas a modificarlo, **Archivo → Guardar como…** con otro nombre (un solo `.ino` por carpeta).
 
 ```cpp
 void loop() {
@@ -373,11 +373,11 @@ void loop() {
 
 ### Modifica (retos)
 
-1. **Básico:** que la perilla controle el brillo **al revés**. *Solución del instructor: `sketches/P10_brillo_invertido/`* (es el segundo de los arreglos del fallo de los extremos).
-2. **Medio:** que el LED **solo encienda pasada la mitad** del giro (antes de la mitad, apagado; de la mitad al tope, de apagado a máximo). Pista: `map` con un rango de entrada distinto, y un `if` para el primer caso. *Solución del instructor: `sketches/P10_solo_pasada_la_mitad/`*. No es lo mismo que encender o apagar con un **umbral** (todo o nada): eso se ve en la Sesión 6.
-3. **Medio:** que el brillo **nunca baje de 20 ni suba de 200**. *Solución del instructor: `sketches/P10_rango_20_200/`*.
+1. **Básico:** que la perilla controle el brillo **al revés**. *Solución del instructor: `sketches/S05-005-P10_brillo_invertido/`* (es el segundo de los arreglos del fallo de los extremos).
+2. **Medio:** que el LED **solo encienda pasada la mitad** del giro (antes de la mitad, apagado; de la mitad al tope, de apagado a máximo). Pista: `map` con un rango de entrada distinto, y un `if` para el primer caso. *Solución del instructor: `sketches/S05-006-P10_solo_pasada_la_mitad/`*. No es lo mismo que encender o apagar con un **umbral** (todo o nada): eso se ve en la Sesión 6.
+3. **Medio:** que el brillo **nunca baje de 20 ni suba de 200**. *Solución del instructor: `sketches/S05-007-P10_rango_20_200/`*.
 4. **Medio:** cambiar el LED por **otro color**. ¿Se ve igual de brillante con el mismo valor? (El brillo depende también del color del LED.)
-5. **Desafío:** un LED que **«respira»** solo, sin perilla: sube poco a poco al máximo y baja de nuevo. Pista: un `for` en el que el contador **es** el brillo, como la sirena de la Sesión 4. *Solución del instructor: `sketches/P10_led_respira/`*.
+5. **Desafío:** un LED que **«respira»** solo, sin perilla: sube poco a poco al máximo y baja de nuevo. Pista: un `for` en el que el contador **es** el brillo, como la sirena de la Sesión 4. *Solución del instructor: `sketches/S05-008-P10_led_respira/`*.
 
 ### Rompe y arregla
 

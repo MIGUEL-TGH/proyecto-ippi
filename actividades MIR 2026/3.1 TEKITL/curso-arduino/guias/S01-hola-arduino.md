@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas:** P01 Blink con el LED integrado · P02 LED externo que parpadea
-**Sketch:** `curso-arduino/sketches/P02_led_parpadeo/P02_led_parpadeo.ino` (P01 usa el ejemplo del IDE); reto SOS resuelto en `curso-arduino/sketches/P02_SOS/P02_SOS.ino`
+**Sketch:** `curso-arduino/sketches/S01-001-P02_led_parpadeo/S01-001-P02_led_parpadeo.ino` (P01 usa el ejemplo del IDE); reto SOS resuelto en `curso-arduino/sketches/S01-002-P02_SOS/S01-002-P02_SOS.ino`
 **Idea nueva de la sesión:** un programa se sube a la placa y hace que un pin entregue 5 V o 0 V.
 
 ## Materiales (del kit)
@@ -91,7 +91,7 @@ El diagrama muestra solo la parte izquierda del protoboard. Tu protoboard es má
 
 ### Código
 
-Abre `curso-arduino/sketches/P02_led_parpadeo/P02_led_parpadeo.ino` desde el IDE (**Archivo → Abrir**), presiona **Subir** y observa. El pin 8 es el mismo que conectaste en el paso 5.
+Abre `curso-arduino/sketches/S01-001-P02_led_parpadeo/S01-001-P02_led_parpadeo.ino` desde el IDE (**Archivo → Abrir**), presiona **Subir** y observa. El pin 8 es el mismo que conectaste en el paso 5.
 
 ### Qué debes ver
 
@@ -114,7 +114,7 @@ El LED rojo se enciende 1 segundo y se apaga 1 segundo, sin parar.
 
    **Para guardar tu versión:** usa **Archivo → Guardar como…** y ponle otro nombre (por ejemplo `P02_SOS`). El IDE crea una carpeta nueva para ella. **No copies un segundo `.ino` dentro de la carpeta del sketch:** el IDE junta todos los `.ino` de una carpeta en un solo programa y marca el error `redefinition of 'int pinLed'`.
 
-   *Solución del instructor:* `curso-arduino/sketches/P02_SOS/P02_SOS.ino` (nueve bloques `digitalWrite`/`delay` y los tiempos en variables; en la Sesión 2 se puede retomar para reducirlo con una función).
+   *Solución del instructor:* `curso-arduino/sketches/S01-002-P02_SOS/S01-002-P02_SOS.ino` (nueve bloques `digitalWrite`/`delay` y los tiempos en variables; en la Sesión 2 se puede retomar para reducirlo con una función).
 
 ### Rompe y arregla
 

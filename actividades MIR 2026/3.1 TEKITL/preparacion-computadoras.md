@@ -90,7 +90,7 @@ Copy-Item "$origen\package_index.json", "$origen\package_index.json.sig", "$orig
    ```
 3. Abre el IDE y haz los pasos 4, 5 y 6 de la sección 4. El Gestor de placas debe decir «Arduino AVR Boards **1.8.8** instalado». Si no hay internet, el IDE puede mostrar avisos rojos al buscar actualizaciones: se ignoran.
 
-**Cómo se probó.** Se armó esta misma copia en una carpeta aislada y se dejó que `arduino-cli` viera **solo esa carpeta** (con caché vacío). Resultado: `core list` mostró `arduino:avr 1.8.8` instalado **sin descargar nada**, y compilaron `P02_led_parpadeo`, `P13_servo_barrido` (Servo), `P21_lcd_hola` (LiquidCrystal) y `P20_dht11`. **Sin `packages\builtin`** (primer intento), el CLI volvió a descargar cinco herramientas de apoyo: por eso se incluye. **No se probó** con el IDE gráfico en otra computadora ni subiendo a la placa: es parte de tu práctica.
+**Cómo se probó.** Se armó esta misma copia en una carpeta aislada y se dejó que `arduino-cli` viera **solo esa carpeta** (con caché vacío). Resultado: `core list` mostró `arduino:avr 1.8.8` instalado **sin descargar nada**, y compilaron `S01-001-P02_led_parpadeo`, `S07-001-P13_servo_barrido` (Servo), `S11-001-P21_lcd_hola` (LiquidCrystal) y `S10-002-P20_dht11`. **Sin `packages\builtin`** (primer intento), el CLI volvió a descargar cinco herramientas de apoyo: por eso se incluye. **No se probó** con el IDE gráfico en otra computadora ni subiendo a la placa: es parte de tu práctica.
 
 ## 6. Copiar los sketches del curso
 
@@ -103,8 +103,8 @@ $destino = "$env:USERPROFILE\Documents\Arduino\curso"
 robocopy $origen $destino /E
 ```
 
-- Quedan 66 carpetas `P02_…`, `X01_…`, `Proyecto_plantilla`, etc., cada una con **un solo `.ino` del mismo nombre** (es lo que pide el IDE). Si alguien guarda otro `.ino` dentro de una de esas carpetas, el IDE da el error `redefinition of …`; la regla de las guías es **«Guardar como…» y un nombre nuevo** para las copias propias.
-- Las carpetas de **«solución del instructor»** (P02_SOS, P06_semaforo_con_boton, P08_alarma_completa…) quedan mezcladas con las demás. Varias se reutilizan en el proyecto final, así que conviene copiarlas todas. Si prefieres no mostrarlas antes de tiempo, copia por visita (visita 1: `P02`–`P08`; visita 2: `P09`–`P16`; visita 3: `P17`–`P23`; visita 4: `P24`, `P25`, `X01`, `X02` y `Proyecto_plantilla`). `robocopy` no borra nada: se puede volver a correr en cada visita.
+- Quedan 66 carpetas `P02_…`, `X01_…`, `S14-001-Proyecto_plantilla`, etc., cada una con **un solo `.ino` del mismo nombre** (es lo que pide el IDE). Si alguien guarda otro `.ino` dentro de una de esas carpetas, el IDE da el error `redefinition of …`; la regla de las guías es **«Guardar como…» y un nombre nuevo** para las copias propias.
+- Las carpetas de **«solución del instructor»** (S01-002-P02_SOS, S03-005-P06_semaforo_con_boton, S04-008-P08_alarma_completa…) quedan mezcladas con las demás. Varias se reutilizan en el proyecto final, así que conviene copiarlas todas. Si prefieres no mostrarlas antes de tiempo, copia por visita (visita 1: `P02`–`P08`; visita 2: `P09`–`P16`; visita 3: `P17`–`P23`; visita 4: `P24`, `P25`, `X01`, `X02` y `S14-001-Proyecto_plantilla`). `robocopy` no borra nada: se puede volver a correr en cada visita.
 - **En cada regreso** se confirma que la carpeta sigue ahí (plan, sección 3b).
 
 ## 7. Bibliotecas del kit (opcionales): tu práctica
@@ -147,10 +147,10 @@ Cada zip trae una sola carpeta de primer nivel con el nombre de la biblioteca (s
 Hazla en **cada** computadora antes del primer día. Marca la hoja de la sección 9.
 
 1. `Archivo → Ejemplos → 01.Basics → Blink` → **Subir**. Debe parpadear el LED «L» de la placa (comprueba placa, cable, puerto, driver y núcleo).
-2. Abre `Documentos\Arduino\curso\P02_led_parpadeo\P02_led_parpadeo.ino` → **Verificar**. Debe decir «Compilado» sin errores.
-3. Abre `P13_servo_barrido` → **Verificar** (usa `Servo`).
-4. Abre `P21_lcd_hola` → **Verificar** (usa `LiquidCrystal`).
-5. Abre `P09_perilla_serie` → **Subir** → `Herramientas → Monitor Serie` a **9600 baudios**. Deben aparecer números (con el cable de la perilla conectado o suelto; basta con que escriba algo).
+2. Abre `Documentos\Arduino\curso\S01-001-P02_led_parpadeo\S01-001-P02_led_parpadeo.ino` → **Verificar**. Debe decir «Compilado» sin errores.
+3. Abre `S07-001-P13_servo_barrido` → **Verificar** (usa `Servo`).
+4. Abre `S11-001-P21_lcd_hola` → **Verificar** (usa `LiquidCrystal`).
+5. Abre `S05-001-P09_perilla_serie` → **Subir** → `Herramientas → Monitor Serie` a **9600 baudios**. Deben aparecer números (con el cable de la perilla conectado o suelto; basta con que escriba algo).
 6. *(Opcional, si copiaste el repositorio a esa computadora)* en PowerShell, desde `curso-arduino`: `.\compilar-sketches.ps1 -Filtro "P02*"`. Debe terminar con `Con error: 0`. Sin filtro compila los 66 (varios minutos la primera vez).
 
 ## 9. Hoja de verificación (una columna por computadora)
@@ -163,7 +163,7 @@ Hazla en **cada** computadora antes del primer día. Marca la hoja de la secció
 | Aparecen `Servo` y `LiquidCrystal` en Incluir biblioteca | | | | | | |
 | La placa aparece en un puerto COM | | | | | | |
 | Blink sube y el LED «L» parpadea | | | | | | |
-| `P13_servo_barrido` y `P21_lcd_hola` se verifican | | | | | | |
+| `S07-001-P13_servo_barrido` y `S11-001-P21_lcd_hola` se verifican | | | | | | |
 | Carpeta `Documentos\Arduino\curso` con los 66 sketches | | | | | | |
 | Monitor Serie a 9600 muestra números (P09) | | | | | | |
 | Actualizaciones del IDE ignoradas | | | | | | |
@@ -203,7 +203,7 @@ Hazla en **cada** computadora antes del primer día. Marca la hoja de la secció
 | ¿La placa apareció sola en un puerto COM? ¿Hubo que instalar el driver a mano? | |
 | Tiempo real de la copia sin internet (sección 5) y si el Gestor de placas mostró «1.8.8 instalado» | |
 | ¿Blink subió y parpadeó el LED «L»? | |
-| ¿Se verificaron `P13_servo_barrido` y `P21_lcd_hola`? | |
+| ¿Se verificaron `S07-001-P13_servo_barrido` y `S11-001-P21_lcd_hola`? | |
 | Instalación de las 7 bibliotecas del kit: ¿opción A o B? ¿Alguna falló? ¿Compilaron las 8 lecciones? | |
 | Tiempo total para dejar **una** computadora lista (con la prueba de la sección 8) | |
 | Dudas o errores que tuviste | |

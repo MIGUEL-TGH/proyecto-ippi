@@ -6,7 +6,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 15 · P17 Transistor como interruptor (con LED) 45 · P18 La perilla regula la carga 35 · cierre 10 · holgura 15. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P17_motor_boton/` · `P18_motor_perilla/` (el nombre dice «motor» por el destino de la sesión; hoy se arman con LED) · soluciones de retos: `P17_un_toque/`, `P17_tres_segundos/` y `P18_dos_botones/`
+**Sketches:** `curso-arduino/sketches/S09-001-P17_motor_boton/` · `S09-002-P18_motor_perilla/` (el nombre dice «motor» por el destino de la sesión; hoy se arman con LED) · soluciones de retos: `S09-003-P17_un_toque/`, `S09-004-P17_tres_segundos/` y `S09-005-P18_dos_botones/`
 **Ideas nuevas de la sesión:** un pin del Arduino **no aguanta** cargas grandes; un **transistor** deja que una corriente pequeña (la de la base) controle una corriente grande (la de la carga); **GND común** y, con motor, un **diodo de protección**. Es la primera sesión de la visita 3 (con la Sesión 10 el mismo día). **El kit llega desarmado de la visita anterior.**
 
 ## Cómo leer los diagramas de esta sesión
@@ -116,7 +116,7 @@ El camino de la carga es: 5 V → riel rojo → cable rojo (paso 8) → resisten
 
 ### Código
 
-Abre `curso-arduino/sketches/P17_motor_boton/P17_motor_boton.ino` (**Archivo → Abrir**) y sube.
+Abre `curso-arduino/sketches/S09-001-P17_motor_boton/S09-001-P17_motor_boton.ino` (**Archivo → Abrir**) y sube.
 
 ```cpp
 const int PIN_BOTON = 2;
@@ -150,8 +150,8 @@ Al **mantener presionado** el botón, el LED se enciende; al soltarlo, se apaga.
 
 ### Modifica (retos)
 
-1. **Básico:** que con **un toque se encienda** y con **otro se apague** (como en la Sesión 3). *Solución del instructor: `sketches/P17_un_toque/`.*
-2. **Medio:** que la carga se encienda **3 segundos** al presionar y luego se **apague sola**. *Solución del instructor: `sketches/P17_tres_segundos/`.*
+1. **Básico:** que con **un toque se encienda** y con **otro se apague** (como en la Sesión 3). *Solución del instructor: `sketches/S09-003-P17_un_toque/`.*
+2. **Medio:** que la carga se encienda **3 segundos** al presionar y luego se **apague sola**. *Solución del instructor: `sketches/S09-004-P17_tres_segundos/`.*
 3. **Desafío:** agrega **más LED en paralelo**, **cada uno con su propia resistencia de 220 Ω**, de la misma conexión del colector a 5 V. Con 4 LED la carga pide unos **50 mA**, más de lo que aguanta un pin: el transistor sí lo aguanta (600 mA). Cada LED necesita su resistencia; **no** compartas una sola.
 
 ### Rompe y arregla
@@ -211,7 +211,7 @@ Es **P10 con transistor**: la perilla manda el PWM del pin 5 y el transistor rep
 
 ### Código
 
-Abre `curso-arduino/sketches/P18_motor_perilla/P18_motor_perilla.ino`.
+Abre `curso-arduino/sketches/S09-002-P18_motor_perilla/S09-002-P18_motor_perilla.ino`.
 
 ```cpp
 void loop() {
@@ -247,7 +247,7 @@ Al girar la perilla, el LED cambia de brillo. Con el umbral en 60, **la primera 
 
 1. **Básico:** ajusta `UMBRAL_ARRANQUE` y explica qué cambia en la perilla.
 2. **Medio:** muestra la intensidad en **porcentaje** (ya lo escribe: revisa qué `map` lo hace).
-3. **Desafío:** sustituye la perilla por **dos botones** (pines 2 y 3): uno sube y otro baja la intensidad de 10 % en 10 %. *Solución del instructor: `sketches/P18_dos_botones/`.* Los botones se arman como en P17.
+3. **Desafío:** sustituye la perilla por **dos botones** (pines 2 y 3): uno sube y otro baja la intensidad de 10 % en 10 %. *Solución del instructor: `sketches/S09-005-P18_dos_botones/`.* Los botones se arman como en P17.
 
 ### Rompe y arregla
 
@@ -316,7 +316,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | ¿El transistor se calienta? Con 4 LED en paralelo, ¿qué pasa? | |
 | P18: lectura a partir de la cual enciende con `UMBRAL_ARRANQUE = 60`; ¿qué pasa con 0 y con 200? | |
 | **V1:** corriente del motor con la fuente a 5 V al arrancar y con el aspa libre; lo mismo a 3 V; ¿los 0,95 A fueron consumo o límite? | |
-| ¿Funcionan `P17_un_toque`, `P17_tres_segundos` y `P18_dos_botones`? | |
+| ¿Funcionan `S09-003-P17_un_toque`, `S09-004-P17_tres_segundos` y `S09-005-P18_dos_botones`? | |
 | Dudas o errores que tuviste | |
 | Foto del circuito armado | |
 

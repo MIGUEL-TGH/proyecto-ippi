@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** Paso 0 semáforo 10 · idea 10 · P24 Aviso de riego (armado 10 + actividad «medimos nuestra tierra» 30 + prueba y retos 10) 50 · P25 Nivel de agua (armado 15 + calibración 15 + prueba y retos 10) 40 · cierre 10. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P24_humedad_suelo/` · `P25_nivel_agua/` · soluciones de retos: `P24_zumbador_seco/` y `P25_bomba_simulada/`
+**Sketches:** `curso-arduino/sketches/S13-001-P24_humedad_suelo/` · `S13-002-P25_nivel_agua/` · soluciones de retos: `S13-003-P24_zumbador_seco/` y `S13-004-P25_bomba_simulada/`
 **Ideas nuevas de la sesión:** un **sensor de campo** (de la tierra y del agua) es solo un voltaje que cambia; **una medición solo significa algo después de calibrarla** (medir los dos extremos y anotarlos); convertir la lectura en un **porcentaje** con `map` (con el rango «al revés») y limitarlo con `constrain`; y que **no todos los sensores suben hacia el mismo lado** (el de suelo baja al mojarse; el de nivel sube). Es la primera sesión de la **visita 4**; después sigue la Sesión 14 (el proyecto) el mismo día. **El kit llega desarmado: se arma todo desde el semáforo.** Cuidado especial: **agua cerca de electrónica** (solo 5 V, pero la placa del sensor, los cables y el Arduino se mantienen secos).
 
 ## Cómo leer los diagramas de esta sesión
@@ -51,7 +51,7 @@ Con el USB desconectado, arma el **semáforo de la Sesión 2** en el protoboard 
 | 12 | Cable café | **pin 10** de la placa | **j10** |
 | 13 | Cable negro | **GND** de la hilera de **arriba** de la placa (junto al pin 13) | riel azul **−** (debajo de la columna 13) |
 
-> **Prueba rápida del semáforo:** sube `P04_semaforo` (Sesión 2) y comprueba que los tres LED se encienden. Si no, se arregla **ahora**: no tiene caso calibrar un sensor con un semáforo que no funciona.
+> **Prueba rápida del semáforo:** sube `S02-002-P04_semaforo` (Sesión 2) y comprueba que los tres LED se encienden. Si no, se arregla **ahora**: no tiene caso calibrar un sensor con un semáforo que no funciona.
 
 ## La idea de la sesión (10 min, en el pizarrón)
 
@@ -107,7 +107,7 @@ Medir qué tan húmeda está la tierra y avisar con el semáforo: **rojo** si es
 
 ### Código
 
-Abre `curso-arduino/sketches/P24_humedad_suelo/P24_humedad_suelo.ino`, sube y **abre el Monitor Serie** (9600).
+Abre `curso-arduino/sketches/S13-001-P24_humedad_suelo/S13-001-P24_humedad_suelo.ino`, sube y **abre el Monitor Serie** (9600).
 
 ```cpp
 const int VALOR_SECO = 1000;          // lectura con el sensor seco  (AJUSTA con tu medición)
@@ -193,7 +193,7 @@ void loop() {
 ### Modifica (retos)
 
 1. **Básico:** cambia `PORCENTAJE_BAJO` a **40** y `PORCENTAJE_ALTO` a **60**: ¿en qué muestra cambia el color?
-2. **Medio:** que un **zumbador** (pasivo, con su resistencia de 220 Ω, **pin 12**) dé un pitido corto en cada vuelta mientras la tierra esté **seca**. Las conexiones del zumbador son las de P25 (pasos 1 a 4). *Solución del instructor: `sketches/P24_zumbador_seco/`.*
+2. **Medio:** que un **zumbador** (pasivo, con su resistencia de 220 Ω, **pin 12**) dé un pitido corto en cada vuelta mientras la tierra esté **seca**. Las conexiones del zumbador son las de P25 (pasos 1 a 4). *Solución del instructor: `sketches/S13-003-P24_zumbador_seco/`.*
 3. **Medio:** que la lectura se **promedie** (10 lecturas, como en la Sesión 10) para que el porcentaje no «brinque».
 4. **Desafío:** deja una maceta o un vaso con tierra húmeda y **anota el porcentaje cada 30 minutos** durante la visita: ¿cuánto se seca?
 
@@ -266,7 +266,7 @@ Medir el **nivel del agua** de un vaso y avisarlo con el semáforo: **rojo** y u
 
 ### Código
 
-Abre `curso-arduino/sketches/P25_nivel_agua/P25_nivel_agua.ino` y sube.
+Abre `curso-arduino/sketches/S13-002-P25_nivel_agua/S13-002-P25_nivel_agua.ino` y sube.
 
 ```cpp
 const int NIVEL_BAJO = 150;           // menos de esto = bajo   (AJUSTA con tu medición)
@@ -333,7 +333,7 @@ void loop() {
 ### Modifica (retos)
 
 1. **Básico:** pon `NIVEL_BAJO` mayor que `NIVEL_ALTO` (por ejemplo 400 y 150) y mira qué LED nunca se enciende (ver «Rompe y arregla»).
-2. **Medio:** una **bomba simulada** (un LED con resistencia de 220 Ω en el **pin 5**) que **enciende** con nivel bajo y se **apaga solo cuando llega a alto**, con la **histéresis** de la Sesión 12. *Solución del instructor: `sketches/P25_bomba_simulada/`.* Cuando el motor se destrabe (Sesión 9), el LED se cambia por el circuito del transistor y el programa no cambia.
+2. **Medio:** una **bomba simulada** (un LED con resistencia de 220 Ω en el **pin 5**) que **enciende** con nivel bajo y se **apaga solo cuando llega a alto**, con la **histéresis** de la Sesión 12. *Solución del instructor: `sketches/S13-004-P25_bomba_simulada/`.* Cuando el motor se destrabe (Sesión 9), el LED se cambia por el circuito del transistor y el programa no cambia.
 3. **Medio:** que el zumbador también **avise cuando el nivel sea muy alto** (se derrama).
 4. **Desafío:** mostrar el nivel como **porcentaje** (0 a 100 %) con `map` y `constrain`, igual que en P24.
 
@@ -390,7 +390,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | ¿Se calientan los módulos? ¿Hay algo raro (olor, color) en las pistas después de una hora de uso? | |
 | ¿El zumbador pasivo con 220 Ω se oye bien en el salón? | |
 | ¿Cabe la resistencia de 220 Ω de 2 agujeros (i24 a i26)? ¿La pusiste parada? | |
-| ¿Funcionan `P24_zumbador_seco` y `P25_bomba_simulada`? | |
+| ¿Funcionan `S13-003-P24_zumbador_seco` y `S13-004-P25_bomba_simulada`? | |
 | Dudas o errores que tuviste | |
 | Video del semáforo cambiando con la sonda y con el vaso | |
 

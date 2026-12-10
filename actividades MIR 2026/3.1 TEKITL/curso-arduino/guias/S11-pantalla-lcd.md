@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 10 · P21 Pantalla LCD: primer mensaje (con el armado) 55 · P22 Estación de clima 40 · cierre 10 · holgura 5. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P21_lcd_hola/` · `P22_estacion_clima/` · soluciones de retos: `P21_desplazar/`, `P22_alterna_mensajes/` y `P22_led_humedad/`
+**Sketches:** `curso-arduino/sketches/S11-001-P21_lcd_hola/` · `S11-002-P22_estacion_clima/` · soluciones de retos: `S11-003-P21_desplazar/`, `S11-004-P22_alterna_mensajes/` y `S11-005-P22_led_humedad/`
 **Ideas nuevas de la sesión:** una **pantalla** para mostrar datos **sin computadora**; una segunda **librería** (`LiquidCrystal`) con su objeto `lcd`; el **modo de 4 bits** (con 4 cables de datos basta); y `millis()`, el reloj que cuenta los milisegundos desde que se enciende el Arduino. Es la primera sesión del segundo día de la visita 3 (con la Sesión 12 termina con el ventilador automático). **El kit llega desarmado del día anterior. Es la sesión con más cables: el instructor revisa cada circuito antes de energizar.**
 
 ## Cómo leer los diagramas de esta sesión
@@ -108,7 +108,7 @@ Las líneas con la etiqueta «5 V» se unen al **riel rojo** y las de «GND» al
 
 ### Código
 
-Abre `curso-arduino/sketches/P21_lcd_hola/P21_lcd_hola.ino`, sube y **gira el potenciómetro** hasta que se vean las letras.
+Abre `curso-arduino/sketches/S11-001-P21_lcd_hola/S11-001-P21_lcd_hola.ino`, sube y **gira el potenciómetro** hasta que se vean las letras.
 
 ```cpp
 #include <LiquidCrystal.h>
@@ -153,7 +153,7 @@ void loop() {
 ### Modifica (retos)
 
 1. **Básico:** que muestre tu **nombre** en la fila 1 y el **nombre del equipo** en la fila 2.
-2. **Medio:** que un texto largo **se desplace** como un letrero (`lcd.scrollDisplayLeft()`). *Solución del instructor: `sketches/P21_desplazar/`.*
+2. **Medio:** que un texto largo **se desplace** como un letrero (`lcd.scrollDisplayLeft()`). *Solución del instructor: `sketches/S11-003-P21_desplazar/`.*
 3. **Desafío:** que el contador se vea como **minutos y segundos** (`01:05`). Pista: los segundos totales entre 60 son los minutos, y el **resto** (`%`) son los segundos.
 
 ### Rompe y arregla
@@ -210,7 +210,7 @@ Juntar dos «cajas negras»: el **DHT11** (Sesión 10) y la **pantalla** (hoy). 
 
 ### Código
 
-Abre `curso-arduino/sketches/P22_estacion_clima/P22_estacion_clima.ino`.
+Abre `curso-arduino/sketches/S11-002-P22_estacion_clima/S11-002-P22_estacion_clima.ino`.
 
 ```cpp
 void loop() {
@@ -246,9 +246,9 @@ La temperatura en la primera fila (por ejemplo `Temp: 24 C`) y la humedad en la 
 
 ### Modifica (retos)
 
-1. **Básico:** que la pantalla alterne cada 6 segundos entre los datos y un **mensaje del equipo**. *Solución del instructor: `sketches/P22_alterna_mensajes/` (usa `%` para saber si la vuelta es par o impar).*
-2. **Medio:** que un **LED** se encienda si la humedad pasa de **70 %**. El LED va al **pin 6** (los pines 7 a 12 son de la pantalla). *Solución del instructor: `sketches/P22_led_humedad/`.*
-3. **Desafío:** muestra **también la temperatura del termistor** (P19) para compararla con la del DHT11. El termistor va en **A1** (el DHT11 usa A0), como en `P20_comparar_sensores`.
+1. **Básico:** que la pantalla alterne cada 6 segundos entre los datos y un **mensaje del equipo**. *Solución del instructor: `sketches/S11-004-P22_alterna_mensajes/` (usa `%` para saber si la vuelta es par o impar).*
+2. **Medio:** que un **LED** se encienda si la humedad pasa de **70 %**. El LED va al **pin 6** (los pines 7 a 12 son de la pantalla). *Solución del instructor: `sketches/S11-005-P22_led_humedad/`.*
+3. **Desafío:** muestra **también la temperatura del termistor** (P19) para compararla con la del DHT11. El termistor va en **A1** (el DHT11 usa A0), como en `S10-003-P20_comparar_sensores`.
 
 ### Rompe y arregla
 
@@ -295,7 +295,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | ¿Se ve bien el contador de segundos? ¿Quedan restos de dígitos? | |
 | ¿Qué pasa al intercambiar D4 y D5? ¿Y al quitar E? | |
 | P22: ¿lee bien el DHT11? ¿La pantalla avisa del error con el cable en A1? | |
-| ¿Funcionan `P21_desplazar`, `P22_alterna_mensajes` y `P22_led_humedad`? | |
+| ¿Funcionan `S11-003-P21_desplazar`, `S11-004-P22_alterna_mensajes` y `S11-005-P22_led_humedad`? | |
 | ¿El GND de la hilera de abajo de la placa alcanza el riel con el cable? ¿Se cruzan los cables de forma que estorben? | |
 | Dudas o errores que tuviste | |
 | Foto de la pantalla funcionando y del circuito armado | |

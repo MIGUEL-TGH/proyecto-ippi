@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas:** P05 Botón y LED (≈35 min) · P06 Botón con memoria (≈45 min) · reto de cierre: semáforo con botón (≈15 min). Los tiempos son estimados: anota los reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P05_boton_led/` · `P06_boton_toggle/` · soluciones de retos: `P05_dos_led_opuestos/`, `P06_parpadeo_cada_5/` y `P06_semaforo_con_boton/`
+**Sketches:** `curso-arduino/sketches/S03-001-P05_boton_led/` · `S03-002-P06_boton_toggle/` · soluciones de retos: `S03-003-P05_dos_led_opuestos/`, `S03-004-P06_parpadeo_cada_5/` y `S03-005-P06_semaforo_con_boton/`
 **Idea nueva de la sesión:** hasta ahora el Arduino solo **mandaba** (salidas). Hoy también **escucha**: lee un botón, decide con un `if` y **recuerda** lo que pasó antes con una variable.
 
 ## Cómo leer los diagramas de esta sesión
@@ -30,7 +30,7 @@ P06 usa el **mismo circuito** que P05: no hay nada nuevo que armar.
 
 El **semáforo de la Sesión 2** (3 LED, 3 resistencias y sus cables) **se queda armado**. Hoy el programa usa el LED rojo; el amarillo y el verde se usan en los retos.
 
-**Antes de empezar:** si el semáforo ya no está armado, vuelve a armarlo con las tablas de `S01` y `S02` y comprueba que funciona con `P04_semaforo` (5 minutos).
+**Antes de empezar:** si el semáforo ya no está armado, vuelve a armarlo con las tablas de `S01` y `S02` y comprueba que funciona con `S02-002-P04_semaforo` (5 minutos).
 
 ## La idea de la sesión (15 min, en el pizarrón)
 
@@ -103,7 +103,7 @@ El semáforo queda igual que en P04. Lo nuevo es la fila de abajo: **pin 2 → b
 
 ### Código
 
-Abre `curso-arduino/sketches/P05_boton_led/P05_boton_led.ino` (**Archivo → Abrir**), presiona **Subir** y observa. Lo que hay que leer con el grupo:
+Abre `curso-arduino/sketches/S03-001-P05_boton_led/S03-001-P05_boton_led.ino` (**Archivo → Abrir**), presiona **Subir** y observa. Lo que hay que leer con el grupo:
 
 ```cpp
 void setup() {
@@ -133,7 +133,7 @@ El LED **rojo** se enciende mientras el botón está presionado y se apaga al so
 ### Modifica (retos)
 
 1. **Básico:** que el LED se **apague** cuando presionas y se encienda cuando sueltas (lógica contraria). Se resuelve cambiando dos palabras.
-2. **Medio:** que el **LED amarillo** (pin 9) haga lo **contrario** del rojo: mientras presionas, rojo encendido y amarillo apagado; al soltar, al revés. *Solución del instructor: `sketches/P05_dos_led_opuestos/`.*
+2. **Medio:** que el **LED amarillo** (pin 9) haga lo **contrario** del rojo: mientras presionas, rojo encendido y amarillo apagado; al soltar, al revés. *Solución del instructor: `sketches/S03-003-P05_dos_led_opuestos/`.*
 3. **Desafío:** ver el reto de cierre de la sesión (semáforo con botón), más abajo.
 
 ### Rompe y arregla
@@ -172,7 +172,7 @@ El circuito **es el mismo de P05**. No hay que armar nada.
 
 ### Código: tres ideas nuevas
 
-Abre `curso-arduino/sketches/P06_boton_toggle/P06_boton_toggle.ino`, sube y abre el **Monitor Serie** (**Herramientas → Monitor Serie**). Abajo a la derecha debe decir **9600 baudio**. Verás `Listo. Presiona el boton.`
+Abre `curso-arduino/sketches/S03-002-P06_boton_toggle/S03-002-P06_boton_toggle.ino`, sube y abre el **Monitor Serie** (**Herramientas → Monitor Serie**). Abajo a la derecha debe decir **9600 baudio**. Verás `Listo. Presiona el boton.`
 
 **1. Variable de estado: el programa recuerda.**
 
@@ -226,7 +226,7 @@ Pulsacion numero 3 -> LED ENCENDIDO
 ### Modifica (retos)
 
 1. **Básico (predice y comprueba):** primero escribe en el cuaderno qué crees que pasará si **quitas `delay(30)`**. Luego quítalo, sube y presiona unas 10 veces. Compara lo que cuenta el Monitor Serie con lo que presionaste. **Anota qué viste.** Con algunos botones el contador salta de 2 en 2 o de 3 en 3; con otros casi no se nota. Las dos respuestas sirven: lo importante es que el equipo explique por qué el antirrebote protege aunque a veces no haga falta.
-2. **Medio:** que el LED **parpadee 3 veces cada 5 pulsaciones** (en la 5, la 10, la 15...) y después vuelva a como estaba. Pista: el operador `%` da el **residuo** de una división: `5 % 5` es `0`, `6 % 5` es `1`, `10 % 5` es `0`. *Solución del instructor: `sketches/P06_parpadeo_cada_5/`.* Usa una función `parpadear3()` que repite tres veces las mismas cuatro líneas: en la Sesión 4 aprenderán `for`, que las escribe una sola vez; dilo en voz alta al terminar.
+2. **Medio:** que el LED **parpadee 3 veces cada 5 pulsaciones** (en la 5, la 10, la 15...) y después vuelva a como estaba. Pista: el operador `%` da el **residuo** de una división: `5 % 5` es `0`, `6 % 5` es `1`, `10 % 5` es `0`. *Solución del instructor: `sketches/S03-004-P06_parpadeo_cada_5/`.* Usa una función `parpadear3()` que repite tres veces las mismas cuatro líneas: en la Sesión 4 aprenderán `for`, que las escribe una sola vez; dilo en voz alta al terminar.
 3. **Desafío:** el reto de cierre de la sesión (abajo).
 
 ### Rompe y arregla
@@ -261,7 +261,7 @@ Aquí se unen las dos sesiones: el semáforo de la Sesión 2 y el botón de hoy.
 
 **Antes de programar**, el equipo dibuja el diagrama de tiempos en el cuaderno (como en la Sesión 2) y lo compara con lo que haga el programa. Pista: la función `luces(...)` de P04 sirve tal cual.
 
-*Solución del instructor: `sketches/P06_semaforo_con_boton/`.*
+*Solución del instructor: `sketches/S03-005-P06_semaforo_con_boton/`.*
 
 **Pregunta para el grupo (no se resuelve hoy):** *«Presiona el botón mientras el semáforo está en rojo. ¿Por qué no hace caso?»* Porque durante la secuencia el programa está parado en `delay()` y **no mira el botón**. Con `millis()` se puede esperar sin dejar de mirar. Esa instrucción se ve en la Sesión 11, y la ampliación `X02_semaforo_peatonal` la usa para resolver justo este problema.
 

@@ -4,7 +4,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 10 · P23 armado 30 · P23 programa y prueba 30 · retos y fallos 35 · cierre de la visita 15. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P23_ventilador_automatico/` · soluciones de retos: `P23_velocidad_proporcional/` y `P23_aviso_35/`
+**Sketches:** `curso-arduino/sketches/S12-001-P23_ventilador_automatico/` · soluciones de retos: `S12-002-P23_velocidad_proporcional/` y `S12-003-P23_aviso_35/`
 **Ideas nuevas de la sesión:** un **sistema de control** completo (**medir → comparar → actuar**, repetido); la **histéresis** (por qué no se apaga exactamente donde se enciende); una **variable de estado** que recuerda lo que se hizo; y la **integración** de lo visto: perilla (Sesión 5), umbral (Sesión 6), carga (Sesión 9), termistor (Sesión 10) y pantalla (Sesión 11). **Reemplaza al «Proyecto 7: Ventilador» del PowerPoint.** Es la segunda sesión del segundo día de la visita 3: **la visita termina con el ventilador automático.**
 
 ## Cómo leer los diagramas de esta sesión
@@ -87,7 +87,7 @@ Medir la temperatura con el termistor, compararla con un límite ajustable y enc
 
 ### Código
 
-Abre `curso-arduino/sketches/P23_ventilador_automatico/P23_ventilador_automatico.ino`, sube, **gira el potenciómetro del contraste** hasta leer la pantalla y escribe el límite con la perilla del límite.
+Abre `curso-arduino/sketches/S12-001-P23_ventilador_automatico/S12-001-P23_ventilador_automatico.ino`, sube, **gira el potenciómetro del contraste** hasta leer la pantalla y escribe el límite con la perilla del límite.
 
 ```cpp
 void loop() {
@@ -152,8 +152,8 @@ La prueba del plan, paso por paso:
 ### Modifica (retos)
 
 1. **Básico:** cambia `HISTERESIS` a **2.0** y a **0.5** y repite la prueba: ¿cuánto cambia el margen entre encender y apagar?
-2. **Medio:** que el brillo del LED (la «velocidad») **suba mientras más caliente esté**, de forma proporcional al exceso sobre el límite. Pista: `analogWrite` en el pin 5. *Solución del instructor: `sketches/P23_velocidad_proporcional/`.*
-3. **Medio:** que un **zumbador** (pasivo, con su resistencia de 220 Ω, en el **pin 4**) avise si la temperatura pasa de **35 °C**. *Solución del instructor: `sketches/P23_aviso_35/`.*
+2. **Medio:** que el brillo del LED (la «velocidad») **suba mientras más caliente esté**, de forma proporcional al exceso sobre el límite. Pista: `analogWrite` en el pin 5. *Solución del instructor: `sketches/S12-002-P23_velocidad_proporcional/`.*
+3. **Medio:** que un **zumbador** (pasivo, con su resistencia de 220 Ω, en el **pin 4**) avise si la temperatura pasa de **35 °C**. *Solución del instructor: `sketches/S12-003-P23_aviso_35/`.*
 4. **Desafío:** que la perilla fije el límite entre **24 y 34 °C** (más fino): cambia los dos últimos números de `map`.
 
 ### Rompe y arregla
@@ -204,7 +204,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | Segundos que tarda el termistor en subir hasta el límite con los dedos y en volver a bajar | |
 | ¿Con `HISTERESIS = 0.0` y el límite en la temperatura ambiente, el LED «tiembla»? ¿Cuántas veces cambia en 10 segundos? | |
 | ¿La pantalla avisa «Revisa termistor» al soltar el cable amarillo? ¿Se apaga el LED? | |
-| ¿Funcionan `P23_velocidad_proporcional` y `P23_aviso_35`? | |
+| ¿Funcionan `S12-002-P23_velocidad_proporcional` y `S12-003-P23_aviso_35`? | |
 | Dudas o errores que tuviste | |
 | Video del ciclo encendido y apagado con la pantalla a la vista | |
 
