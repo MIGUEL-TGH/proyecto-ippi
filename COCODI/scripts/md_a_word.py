@@ -10,6 +10,10 @@ from docx.shared import Cm, Pt, RGBColor
 
 CUERPO, TITULOS = 'Adelle Sans', 'Gilroy'
 GUINDA = RGBColor(0x62, 0x11, 0x32)
+BLANCO = RGBColor(0xFF, 0xFF, 0xFF)
+VERDE = '216358'     # relleno del encabezado de las tablas
+# Bitacora de acceso (tabla de filas vacias de 6 columnas): anchos fijos en twips, como quedaron en el Word
+ANCHOS_BITACORA = [1134, 1134, 1134, 2835, 1757, 840]
 
 plantilla, entrada, salida = sys.argv[1:4]
 doc = docx.Document(plantilla)
@@ -66,7 +70,7 @@ def marcar(elemento, etiqueta, **atributos):
     return e
 
 
-def tabla(filas, firmas=False, vacias=0):
+def tabla(filas, firmas=False, vacias=0, espacio=True):
     n = len(filas[0])
     if vacias:
         filas = filas[:1] + [[''] * n for _ in range(vacias)]
@@ -80,6 +84,8 @@ def tabla(filas, firmas=False, vacias=0):
     pesos = [max(8, min(60, max(len(f[c]) for f in filas))) for c in range(n)]
     if firmas:
         pesos = [9, 30, 26, 10]
+    if vacias and n == len(ANCHOS_BITACORA):
+        pesos = ANCHOS_BITACORA
     anchos = [int(ancho * p / sum(pesos)) for p in pesos]
     minimos = [Cm(0.19 * max(len(w.strip('*')) for f in filas for w in (f[c].split() or [''])) + 0.45) for c in range(n)]
     for _ in range(4):
@@ -94,6 +100,8 @@ def tabla(filas, firmas=False, vacias=0):
         marcar(trpr, 'w:cantSplit')
         if i == 0:
             marcar(trpr, 'w:tblHeader')
+            if not vacias:
+                row.height = Cm(0.5)
         elif firmas:
             row.height = Cm(1.6)
         elif vacias:
@@ -102,21 +110,51 @@ def tabla(filas, firmas=False, vacias=0):
             celda = row.cells[c]
             celda.width = anchos[c]
             if i == 0:
-                marcar(celda._tc.get_or_add_tcPr(), 'w:shd', val='clear', color='auto', fill='E7DDE1')
+                tcpr = celda._tc.get_or_add_tcPr()
+                marcar(tcpr, 'w:shd', val='clear', color='auto', fill=VERDE)
+                if vacias:
+                    marcar(tcpr, 'w:vAlign', val='center')
             p = celda.paragraphs[0]
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.keep_with_next = firmas and i < len(filas) - 1
-            texto(p, valor, tam=tam, negrita=(i == 0))
+            if i == 0 and vacias:
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            texto(p, valor, tam=tam, negrita=(i == 0), color=BLANCO if i == 0 else None)
     for col, a in zip(t._tbl.tblGrid.findall(qn('w:gridCol')), anchos):
         col.set(qn('w:w'), str(int(a / 635)))
-    parrafo(despues=2)
+    if espacio:
+        parrafo(despues=2)
 
 
 lineas = io.open(entrada, encoding='utf-8').read().split('\n')
+
+
+def siguiente(i):
+    # siguiente linea con contenido a partir de la i, sin contar vacias ni bloques comentados
+    while i < len(lineas):
+        l = lineas[i].strip()
+        if l.startswith('<!--'):
+            while i < len(lineas) and '-->' not in lineas[i]:
+                i += 1
+        elif l and l != '---':
+            return l
+        i += 1
+    return ''
+
+
 i = 0
 seccion = ''
 while i < len(lineas):
     l = lineas[i].rstrip()
+    if l.startswith('<!--'):            # bloque comentado: no pasa al Word
+        while i < len(lineas) and '-->' not in lineas[i]:
+            i += 1
+        i += 1
+        continue
+    if l == '<br>':                     # renglon en blanco de separacion
+        parrafo(despues=2)
+        i += 1
+        continue
     if not l or l == '---':
         i += 1
         continue
@@ -127,7 +165,10 @@ while i < len(lineas):
             if not all(re.fullmatch(r':?-+:?', c) for c in celdas):
                 filas.append(celdas)
             i += 1
-        tabla(filas, firmas=seccion.startswith('Validación'), vacias=14 if 'Bitácora de acceso' in seccion else 0)
+        sig = siguiente(i)
+        nota_sigue = re.fullmatch(r'\*[^*]+\*', sig) is not None
+        tabla(filas, firmas=seccion.startswith('Validación'), vacias=14 if 'Bitácora de acceso' in seccion else 0,
+              espacio=not (nota_sigue or sig == '## Anexos'))
         continue
     if l.startswith('# '):
         p = parrafo(despues=8, alinear=WD_ALIGN_PARAGRAPH.CENTER)
@@ -160,6 +201,8 @@ while i < len(lineas):
         solo_titulo = re.fullmatch(r'\*\*[^*]+\*\*', l) is not None
         p = parrafo(sig=solo_titulo or l.endswith(':'), alinear=None if solo_titulo else WD_ALIGN_PARAGRAPH.JUSTIFY)
         texto(p, l)
+        if re.fullmatch(r'\*[^*]+\*', l):      # nota en cursiva (por ejemplo, la de las siglas KPI)
+            parrafo(despues=2)
     i += 1
 
 # Numero de pagina al final del pie de la plantilla

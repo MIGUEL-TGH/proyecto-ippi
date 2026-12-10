@@ -33,7 +33,7 @@
 - Plan actualizado: sistemas críticos y tiempos de recuperación, análisis de riesgos, estrategia de respaldo, equipo de respuesta, procedimientos por escenario y calendario de pruebas.
 - Respaldos del SIG IN-TI y del sistema contable en operación hacia el almacenamiento de la SDTI, verificados el 07/12/2026 y en periodo de monitoreo.
 - Copia en un disco externo de los respaldos recientes y del histórico, comprobada el 08/12/2026.
-- Prueba del sistema de respaldo eléctrico del cuarto de servidores (04/12/2026): 15 minutos sin interrupción.
+- Pruebas del sistema de respaldo eléctrico del cuarto de servidores (diciembre de 2026): sostuvo los equipos 30 minutos; para planear el apagado se toman 22 minutos.
 
 **Pendiente (a más tardar el 31/12/2026):** completar los formatos del plan, validar los tiempos de recuperación propuestos, probar la restauración de un respaldo y obtener el visto bueno.
 
