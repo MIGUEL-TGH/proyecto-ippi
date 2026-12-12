@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 10 · P11 Sensor de luz 30 · P12 Lámpara nocturna automática (con retos y fallos) 60 · cierre 10 · holgura 10. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P11_ldr_serie/` · `P12_lampara_automatica/` · soluciones de retos: `P12_media_luz/` y `P12_boton_de_paro/`
+**Sketches:** `curso-arduino/sketches/S06-001-P11_ldr_serie/` · `S06-002-P12_lampara_automatica/` · soluciones de retos: `S06-003-P12_media_luz/` y `S06-004-P12_boton_de_paro/`
 **Ideas nuevas de la sesión:** un **sensor resistivo** (una resistencia que cambia con el ambiente) se lee con el mismo divisor de voltaje de la perilla; con esa lectura el Arduino **decide** comparándola con un **umbral**; y una decisión mal diseñada puede **realimentarse** (el LED que ilumina a su propio sensor). Es la segunda sesión del primer día de la visita 2: **el circuito de la Sesión 5 sigue armado**.
 
 ## Cómo leer los diagramas de esta sesión
@@ -85,7 +85,7 @@ El LDR hace de **resistencia de arriba** (del lado de 5 V) y la de 10 kΩ de **r
 
 ### Código
 
-Abre `curso-arduino/sketches/P11_ldr_serie/P11_ldr_serie.ino`, sube y abre el **Monitor Serie** (9600). Después cierra el Monitor y prueba **Herramientas → Serial Plotter**.
+Abre `curso-arduino/sketches/S06-001-P11_ldr_serie/S06-001-P11_ldr_serie.ino`, sube y abre el **Monitor Serie** (9600). Después cierra el Monitor y prueba **Herramientas → Serial Plotter**.
 
 ```cpp
 void loop() {
@@ -194,7 +194,7 @@ El cable azul de **A1** rodea la placa por la derecha junto con los de A0 y 5 V 
 
 ### Código
 
-Abre `curso-arduino/sketches/P12_lampara_automatica/P12_lampara_automatica.ino`, sube y abre el **Serial Plotter** (9600).
+Abre `curso-arduino/sketches/S06-002-P12_lampara_automatica/S06-002-P12_lampara_automatica.ino`, sube y abre el **Serial Plotter** (9600).
 
 ```cpp
 void loop() {
@@ -238,8 +238,8 @@ void loop() {
 ### Modifica (retos)
 
 1. **Básico:** cambia `luz < umbral` por `luz > umbral`. Ahora el LED enciende con **luz** y apaga en la oscuridad. ¿Para qué serviría? (Por ejemplo, para avisar que alguien abrió una caja o un cajón.)
-2. **Medio:** que el LED encienda **a la mitad de su brillo**. Pista: el pin 9 tiene ~, y `analogWrite(PIN_LED, 128)` enciende a media luz. *Solución del instructor: `sketches/P12_media_luz/`.*
-3. **Desafío:** un **botón de paro**: un toque apaga la lámpara aunque esté oscuro, y otro toque la deja otra vez en automático. Une la variable de estado de la Sesión 3 con esta sesión. *Solución del instructor: `sketches/P12_boton_de_paro/`.* El botón se arma como en la Sesión 3: una pata al **pin 2** y la pata **opuesta** (en diagonal) a **GND**; colócalo en las columnas 12 a 14, que están libres.
+2. **Medio:** que el LED encienda **a la mitad de su brillo**. Pista: el pin 9 tiene ~, y `analogWrite(PIN_LED, 128)` enciende a media luz. *Solución del instructor: `sketches/S06-003-P12_media_luz/`.*
+3. **Desafío:** un **botón de paro**: un toque apaga la lámpara aunque esté oscuro, y otro toque la deja otra vez en automático. Une la variable de estado de la Sesión 3 con esta sesión. *Solución del instructor: `sketches/S06-004-P12_boton_de_paro/`.* El botón se arma como en la Sesión 3: una pata al **pin 2** y la pata **opuesta** (en diagonal) a **GND**; colócalo en las columnas 12 a 14, que están libres.
 
 ### Rompe y arregla
 
@@ -291,7 +291,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | P12: ¿llegó el riel rojo con 5 V (el potenciómetro responde)? ¿Alcanzan los cables rojos cortos? | |
 | P12: ¿parpadea el LED con la luz cerca del umbral? ¿A partir de cuántos números de diferencia deja de parpadear? | |
 | P12: ¿parpadea al acercar el LED al LDR (retroalimentación)? ¿A qué distancia? ¿Lo arregla el tubito de cartón? | |
-| ¿Funcionan `P12_media_luz` y `P12_boton_de_paro`? ¿El botón de paro cambia solo una vez por toque? | |
+| ¿Funcionan `S06-003-P12_media_luz` y `S06-004-P12_boton_de_paro`? ¿El botón de paro cambia solo una vez por toque? | |
 | Dudas o errores que tuviste | |
 | Foto del circuito armado y captura del Serial Plotter con `luz` y `umbral` | |
 

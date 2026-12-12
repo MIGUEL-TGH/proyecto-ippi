@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 10 · P07a Zumbador activo (con el paso 0) 20 · repetir con `for` 10 · P07b Zumbador pasivo y notas 20 · P08a Ver al sensor PIR 20 · P08 Alarma de movimiento 30 · cierre 10. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P07a_zumbador_activo/` · `P07b_zumbador_notas/` · `P08a_pir_monitor/` · `P08_alarma_pir/` · soluciones de retos: `P07a_pitidos_con_for/`, `P07b_sirena_for/`, `P07b_cumpleanos/` y `P08_alarma_completa/`
+**Sketches:** `curso-arduino/sketches/S04-001-P07a_zumbador_activo/` · `S04-002-P07b_zumbador_notas/` · `S04-003-P08a_pir_monitor/` · `S04-004-P08_alarma_pir/` · soluciones de retos: `S04-005-P07a_pitidos_con_for/`, `S04-006-P07b_sirena_for/`, `S04-007-P07b_cumpleanos/` y `S04-008-P08_alarma_completa/`
 **Ideas nuevas de la sesión:** el Arduino produce **sonido** (el sonido es una vibración y la frecuencia decide la nota), usa un sensor que **decide solo** (el PIR, que se lee como un botón) y aprende a **repetir** con `for`. Es la última sesión de la primera visita: termina con una alarma que se arma, detecta y se desarma.
 
 ## Cómo leer los diagramas de esta sesión
@@ -100,7 +100,7 @@ Las patas del zumbador están separadas unos **3 agujeros** (7,6 mm). Si las tuy
 
 ### Código
 
-Abre `curso-arduino/sketches/P07a_zumbador_activo/P07a_zumbador_activo.ino` (**Archivo → Abrir**), presiona **Subir** y escucha.
+Abre `curso-arduino/sketches/S04-001-P07a_zumbador_activo/S04-001-P07a_zumbador_activo.ino` (**Archivo → Abrir**), presiona **Subir** y escucha.
 
 ```cpp
 void pitido(int duracion) {
@@ -135,7 +135,7 @@ for (int i = 0; i < 3; i++) {
 - `i++` se hace **al terminar cada vuelta** y suma 1 a `i` (es lo mismo que `i = i + 1`).
 - Con `i` valiendo 0, 1 y 2 se cumple `i < 3`: **tres vueltas**. Cuando `i` vale 3, ya no, y el programa sigue con la línea de abajo.
 
-Pide a un alumno que «sea el Arduino» y llene la tabla de vueltas del diagrama en el pizarrón. Luego los equipos cambian las tres líneas por un `for`. *Solución del instructor: `sketches/P07a_pitidos_con_for/`.* Cierra la idea con la promesa de la Sesión 3: el `parpadear3()` de P06 tenía cuatro líneas repetidas tres veces; con `for` se escriben una sola vez.
+Pide a un alumno que «sea el Arduino» y llene la tabla de vueltas del diagrama en el pizarrón. Luego los equipos cambian las tres líneas por un `for`. *Solución del instructor: `sketches/S04-005-P07a_pitidos_con_for/`.* Cierra la idea con la promesa de la Sesión 3: el `parpadear3()` de P06 tenía cuatro líneas repetidas tres veces; con `for` se escriben una sola vez.
 
 ### Modifica (retos)
 
@@ -214,7 +214,7 @@ El cable negro de **j11** al riel **no cambia**. Ahora la señal pasa por la res
 
 ### Código
 
-Abre `curso-arduino/sketches/P07b_zumbador_notas/P07b_zumbador_notas.ino`, sube y escucha.
+Abre `curso-arduino/sketches/S04-002-P07b_zumbador_notas/S04-002-P07b_zumbador_notas.ino`, sube y escucha.
 
 ```cpp
 const int DO = 262;
@@ -236,8 +236,8 @@ La escala Do-Re-Mi-Fa-Sol-La-Si-Do, cada nota un poco más aguda que la anterior
 
 ### Modifica (retos)
 
-1. **Básico:** la **sirena**: que el tono suba y baje con un `for`. Aquí el contador **es** la frecuencia. *Solución del instructor: `sketches/P07b_sirena_for/`.*
-2. **Medio:** toca **«Cumpleaños feliz»** o una canción que conozcan (busca las frecuencias de las notas; la solución usa una nota nueva, `SIB` = 466 Hz). *Solución del instructor: `sketches/P07b_cumpleanos/`.*
+1. **Básico:** la **sirena**: que el tono suba y baje con un `for`. Aquí el contador **es** la frecuencia. *Solución del instructor: `sketches/S04-006-P07b_sirena_for/`.*
+2. **Medio:** toca **«Cumpleaños feliz»** o una canción que conozcan (busca las frecuencias de las notas; la solución usa una nota nueva, `SIB` = 466 Hz). *Solución del instructor: `sketches/S04-007-P07b_cumpleanos/`.*
 3. **Desafío:** que cada nota dure distinto tiempo; o una melodía con **dos velocidades** que se cambian modificando un solo número.
 
 ### Rompe y arregla
@@ -245,7 +245,7 @@ La escala Do-Re-Mi-Fa-Sol-La-Si-Do, cada nota un poco más aguda que la anterior
 | Fallo plantado | Qué ocurre | Qué se aprende |
 |---|---|---|
 | **De cableado:** cable azul en el **pin 11** en lugar del 12 | Compila y sube, pero **no suena** | Igual que con el activo: el número del código es el pin físico |
-| **De código:** subir `P07a_zumbador_activo` (que usa `digitalWrite`) con el **pasivo** conectado | Solo se oyen **clics** (o casi nada) | El pasivo necesita vibración, no solo `HIGH`. Con la resistencia en su lugar es seguro hacerlo |
+| **De código:** subir `S04-001-P07a_zumbador_activo` (que usa `digitalWrite`) con el **pasivo** conectado | Solo se oyen **clics** (o casi nada) | El pasivo necesita vibración, no solo `HIGH`. Con la resistencia en su lugar es seguro hacerlo |
 | **De código:** quitar la línea `delay(duracion + duracion / 3);` de la función `nota` | Compila y sube, pero solo se oye **la última nota** (`DO_ALTO`) una vez por vuelta. *Aún no lo he probado en la placa: anota lo que oigas* | `tone()` **no espera** a que termine la nota: sigue con la línea siguiente y la nueva nota reemplaza a la anterior. Por eso hace falta el `delay` |
 
 No se planta ningún fallo que deje el pasivo conectado **sin la resistencia**: es la parte de este circuito que protege el pin.
@@ -309,7 +309,7 @@ En este diagrama está **toda la alarma**. En P08a solo se usan el LED rojo (pin
 
 ### Código
 
-Abre `curso-arduino/sketches/P08a_pir_monitor/P08a_pir_monitor.ino`, sube y abre el **Monitor Serie** a **9600 baudios**.
+Abre `curso-arduino/sketches/S04-003-P08a_pir_monitor/S04-003-P08a_pir_monitor.ino`, sube y abre el **Monitor Serie** a **9600 baudios**.
 
 ```cpp
 void loop() {
@@ -396,7 +396,7 @@ Un botón **arma y desarma** la alarma (como el LED con memoria de P06). Si est�
 
 ### Código: lo que ya conoces y dos cosas nuevas
 
-Abre `curso-arduino/sketches/P08_alarma_pir/P08_alarma_pir.ino`. Si vas a modificarlo, **Archivo → Guardar como…** con otro nombre (un solo `.ino` por carpeta).
+Abre `curso-arduino/sketches/S04-004-P08_alarma_pir/S04-004-P08_alarma_pir.ino`. Si vas a modificarlo, **Archivo → Guardar como…** con otro nombre (un solo `.ino` por carpeta).
 
 **Lo que ya conoces.** `armada` es un `bool` que el botón invierte con `armada = !armada`, y `botonAnterior` sirve para detectar el momento en que se presiona (P06). La condición `armada && digitalRead(PIN_PIR) == HIGH` usa `&&` («y»), como en P06.
 
@@ -449,7 +449,7 @@ La sirena alterna dos tonos seis veces (6 × 300 ms = **1,8 s**). `break` sale d
 2. **Medio:** agrega un **tiempo de salida**: al armar, la alarma espera 10 segundos antes de vigilar, con un pitido por segundo. (Un `for` que cuente hacia atrás.)
 3. **Desafío:** un **código de desarme de 3 pulsaciones**: estando armada, hay que presionar el botón 3 veces seguidas (con no más de 3 segundos entre ellas). Una pulsación suelta no desarma.
 
-*Solución del instructor para los retos 2 y 3, juntos: `sketches/P08_alarma_completa/`.* Cambia además la sirena para que **no bloquee** el programa (así se pueden contar las pulsaciones mientras suena). Para explicarla al grupo: lee primero `armar()`, luego `desarmar()` y al final `loop()`.
+*Solución del instructor para los retos 2 y 3, juntos: `sketches/S04-008-P08_alarma_completa/`.* Cambia además la sirena para que **no bloquee** el programa (así se pueden contar las pulsaciones mientras suena). Para explicarla al grupo: lee primero `armar()`, luego `desarmar()` y al final `loop()`.
 
 ### Rompe y arregla
 
@@ -503,7 +503,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | Bloqueo después del retardo (segundos sin detectar) | |
 | Sensibilidad: distancia (m) a la que ve la mano en los dos topes; ¿ve a través de una puerta o de un vidrio? | |
 | ¿Los mensajes del IDE para el `for` salen igual que en esta guía? | |
-| ¿Funciona `P08_alarma_completa` (tiempo de salida y código de 3 pulsaciones)? ¿Qué ajustarías? | |
+| ¿Funciona `S04-008-P08_alarma_completa` (tiempo de salida y código de 3 pulsaciones)? ¿Qué ajustarías? | |
 | ¿El calentamiento de 60 s en cada subida estorba? ¿Cuántas veces lo esperaste? | |
 | Dudas o errores que tuviste | |
 | Foto del circuito armado y captura del Monitor Serie con detecciones | |

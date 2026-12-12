@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 10 · P15 Medidor de distancia 40 · P16 Barrera automática 55 · cierre de la visita 15. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P15_distancia/` · `P16_barrera_automatica/` · soluciones de retos: `P16_contador_vehiculos/` y `P16_objeto_quieto/`
+**Sketches:** `curso-arduino/sketches/S08-001-P15_distancia/` · `S08-002-P16_barrera_automatica/` · soluciones de retos: `S08-003-P16_contador_vehiculos/` y `S08-004-P16_objeto_quieto/`
 **Ideas nuevas de la sesión:** un sensor que mide el **tiempo de vuelo de un eco** y lo convierte en una distancia; una **función que devuelve un valor** (`medirDistancia()`); un ciclo que **espera mientras** se cumpla algo (`while`); y la **integración** de un sensor, una decisión y dos actuadores en un sistema. Es la segunda sesión del segundo día de la visita 2: **la visita termina con la barrera automática**. El servo y los rieles de la Sesión 7 siguen armados.
 
 ## Cómo leer los diagramas de esta sesión
@@ -88,7 +88,7 @@ Enchufar el sensor, medir la distancia a un objeto y verla en centímetros en el
 
 ### Código
 
-Abre `curso-arduino/sketches/P15_distancia/P15_distancia.ino` (**Archivo → Abrir**), sube y abre el **Monitor Serie** (9600).
+Abre `curso-arduino/sketches/S08-001-P15_distancia/S08-001-P15_distancia.ino` (**Archivo → Abrir**), sube y abre el **Monitor Serie** (9600).
 
 ```cpp
 void loop() {
@@ -215,7 +215,7 @@ Cuando algo se acerca a **menos de 20 cm**, el servo **levanta la barrera**, el 
 
 ### Código: lo que ya conoces y dos cosas nuevas
 
-Abre `curso-arduino/sketches/P16_barrera_automatica/P16_barrera_automatica.ino`. Si vas a modificarlo, **Archivo → Guardar como…** con otro nombre (un solo `.ino` por carpeta).
+Abre `curso-arduino/sketches/S08-002-P16_barrera_automatica/S08-002-P16_barrera_automatica.ino`. Si vas a modificarlo, **Archivo → Guardar como…** con otro nombre (un solo `.ino` por carpeta).
 
 **Lo que ya conoces.** El servo y `attach`/`write` (Sesión 7); `pulseIn` y la cuenta de la distancia (P15); `tone` y el zumbador pasivo (Sesión 4); `if` y las constantes con nombre.
 
@@ -264,8 +264,8 @@ cerrarBarrera();
 ### Modifica (retos)
 
 1. **Básico:** cambia la distancia de activación (`DISTANCIA_ABRIR`) y comprueba el efecto.
-2. **Medio:** que cuente los **vehículos** (cada vez que se abre la barrera) y lo escriba en el Monitor Serie. *Solución del instructor: `sketches/P16_contador_vehiculos/`.*
-3. **Desafío:** que suene una **alarma** si el objeto se queda **más de 5 segundos** frente al sensor con la barrera abierta. *Solución del instructor: `sketches/P16_objeto_quieto/`.*
+2. **Medio:** que cuente los **vehículos** (cada vez que se abre la barrera) y lo escriba en el Monitor Serie. *Solución del instructor: `sketches/S08-003-P16_contador_vehiculos/`.*
+3. **Desafío:** que suene una **alarma** si el objeto se queda **más de 5 segundos** frente al sensor con la barrera abierta. *Solución del instructor: `sketches/S08-004-P16_objeto_quieto/`.*
 
 ### Rompe y arregla
 
@@ -318,7 +318,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | P16: ¿se reinicia el Arduino o tiembla el servo cuando se mueve junto con el sensor y el zumbador? | |
 | ¿Se oye bien el zumbador pasivo con su resistencia en este montaje? | |
 | ¿La barrera de palito de paleta queda bien a 0° y a 90°? ¿Qué ajustarías? | |
-| ¿Funcionan `P16_contador_vehiculos` y `P16_objeto_quieto`? ¿La alarma de 5 s suena como se espera? | |
+| ¿Funcionan `S08-003-P16_contador_vehiculos` y `S08-004-P16_objeto_quieto`? ¿La alarma de 5 s suena como se espera? | |
 | Dudas o errores que tuviste | |
 | Foto del circuito armado y la tabla de comparación con la regla | |
 

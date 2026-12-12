@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas y tiempos estimados (120 min):** idea 10 · P19 Termómetro con termistor 45 · P20 Temperatura y humedad con el DHT11 (parte 1 y comparación con el termistor) 45 · cierre 10 · holgura 10. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P19_termistor_celsius/` · `P20_dht11/` · `P20_comparar_sensores/` (parte 2 de P20) · soluciones de retos: `P19_led_30c/` y `P19_registro_minuto/`
+**Sketches:** `curso-arduino/sketches/S10-001-P19_termistor_celsius/` · `S10-002-P20_dht11/` · `S10-003-P20_comparar_sensores/` (parte 2 de P20) · soluciones de retos: `S10-004-P19_led_30c/` y `S10-005-P19_registro_minuto/`
 **Ideas nuevas de la sesión:** medir **una misma magnitud con dos sensores distintos** (uno **analógico** que se calcula con una ecuación y uno **digital** que manda el número ya hecho) y **compararlos**; la diferencia entre **resolución** y **precisión**; y **calibrar** contra un termómetro de referencia. Es la segunda sesión del primer día de la visita 3. **Los rieles de la Sesión 9 siguen armados.**
 
 ## Cómo leer los diagramas de esta sesión
@@ -89,7 +89,7 @@ Convertir la lectura de A0 en **grados Celsius** con la ecuación del termistor 
 
 ### Código
 
-Abre `curso-arduino/sketches/P19_termistor_celsius/P19_termistor_celsius.ino` y sube. Abre el **Monitor Serie** (9600).
+Abre `curso-arduino/sketches/S10-001-P19_termistor_celsius/S10-001-P19_termistor_celsius.ino` y sube. Abre el **Monitor Serie** (9600).
 
 ```cpp
 float leerTemperatura() {
@@ -142,8 +142,8 @@ Temperatura: 29.8 C
 ### Modifica (retos)
 
 1. **Básico:** anota la temperatura **ambiente** y la de tu **dedo**.
-2. **Medio:** que un **LED** se encienda al pasar de **30 °C** (el LED va al pin 8, como en la Sesión 2). *Solución del instructor: `sketches/P19_led_30c/`.*
-3. **Desafío:** que escriba la temperatura **cada minuto** con su número de minuto, para llenar una tabla durante la clase. *Solución del instructor: `sketches/P19_registro_minuto/`.*
+2. **Medio:** que un **LED** se encienda al pasar de **30 °C** (el LED va al pin 8, como en la Sesión 2). *Solución del instructor: `sketches/S10-004-P19_led_30c/`.*
+3. **Desafío:** que escriba la temperatura **cada minuto** con su número de minuto, para llenar una tabla durante la clase. *Solución del instructor: `sketches/S10-005-P19_registro_minuto/`.*
 
 ### Rompe y arregla
 
@@ -214,7 +214,7 @@ El DHT11 mide **temperatura y humedad** y manda el resultado ya hecho. **Parte 1
 
 ### Código (parte 1)
 
-Abre `curso-arduino/sketches/P20_dht11/P20_dht11.ino` y sube. Monitor Serie a 9600.
+Abre `curso-arduino/sketches/S10-002-P20_dht11/S10-002-P20_dht11.ino` y sube. Monitor Serie a 9600.
 
 ```cpp
 void loop() {
@@ -257,7 +257,7 @@ Temperatura: 25 C    Humedad: 62 %
 
 ### Parte 2: comparar los dos sensores (30 min)
 
-Arma el termistor en la **zona de la izquierda** (pasos 4 a 8; **A1**). Abre `curso-arduino/sketches/P20_comparar_sensores/P20_comparar_sensores.ino` y sube: escribe la temperatura de **los dos sensores** y su diferencia. También se puede abrir el **Serial Plotter** (9600).
+Arma el termistor en la **zona de la izquierda** (pasos 4 a 8; **A1**). Abre `curso-arduino/sketches/S10-003-P20_comparar_sensores/S10-003-P20_comparar_sensores.ino` y sube: escribe la temperatura de **los dos sensores** y su diferencia. También se puede abrir el **Serial Plotter** (9600).
 
 ```cpp
 Serial.print("Termistor:");
@@ -335,7 +335,7 @@ Haz las prácticas como lo haría un alumno y llena esto. Sirve para ajustar la 
 | ¿Cuál reacciona más rápido al calor, el termistor o el DHT11? | |
 | ¿Funciona el fallo de quitar los 10 kΩ («Revisa la conexion del termistor»)? ¿Y el de intercambiar extremos (baja al calentar)? | |
 | ¿Con `delay(100)` el DHT11 da errores? | |
-| ¿Funcionan `P19_led_30c`, `P19_registro_minuto` y `P20_comparar_sensores`? | |
+| ¿Funcionan `S10-004-P19_led_30c`, `S10-005-P19_registro_minuto` y `S10-003-P20_comparar_sensores`? | |
 | Dudas o errores que tuviste | |
 | Foto del circuito armado y captura del Serial Plotter con los dos sensores | |
 

@@ -28,7 +28,7 @@
 | 11 · Pantalla LCD | P21, P22 | 17 nov | Pendiente | V10 (contraste y luz de fondo con 100 Ω) |
 | 12 · Ventilador automático | P23 | 17 nov (versión con LED) | Pendiente | Rieles divididos del protoboard; histéresis frente al ruido real; el motor depende de V1 |
 | 13 · Campo y agua | P24, P25 | 17 nov | Pendiente | V7 (lecturas reales de suelo y agua; si la sonda es de pistas al descubierto; lectura máxima del sensor de nivel: 860 o 1023); orden real de las patas de los módulos (AO·DO·GND·VCC y S·+·−, tomado de las fotos del kit); resistencia de 220 Ω en 2 agujeros |
-| 14 a 16 · Proyecto final | reto elegido (plantilla `Proyecto_plantilla`) | 17 nov | Pendiente | Tiempos de armado con pantalla; que el PIR, el HC-SR04, el servo y el DHT11 funcionen en los pines nuevos de «Pines por reto» (las combinaciones de los retos 1 a 6 ya compilan sin choques de pines ni de nombres); si los 7 retos interesan a los docentes de la prepa |
+| 14 a 16 · Proyecto final | reto elegido (plantilla `S14-001-Proyecto_plantilla`) | 17 nov | Pendiente | Tiempos de armado con pantalla; que el PIR, el HC-SR04, el servo y el DHT11 funcionen en los pines nuevos de «Pines por reto» (las combinaciones de los retos 1 a 6 ya compilan sin choques de pines ni de nombres); si los 7 retos interesan a los docentes de la prepa |
 
 ## Plan de generación (una sesión a la vez)
 
@@ -43,7 +43,7 @@ Para cada sesión se hace, en este orden: (1) revisar sus sketches y las hojas d
 - [x] S11 · `S11-pantalla-lcd.md` (17 nov; pines del LCD reordenados: RS 12, E 11, D4 a D7 en 10, 9, 8, 7)
 - [x] S12 · `S12-ventilador-automatico.md` (17 nov; con LED, el motor sigue bloqueado)
 - [x] S13 · `S13-campo-y-agua.md` (17 nov; los sensores se conectan directo a la placa, como en las lecciones 25 y 31 del kit; semáforo de la Sesión 2 como Paso 0)
-- [x] S14 a S16 · `S14-16-proyecto-final.md` (17 nov; hojas A a D imprimibles, banco de 7 retos con mapa de reutilización y mapa de pines; sketch `Proyecto_plantilla`)
+- [x] S14 a S16 · `S14-16-proyecto-final.md` (17 nov; hojas A a D imprimibles, banco de 7 retos con mapa de reutilización y mapa de pines; sketch `S14-001-Proyecto_plantilla`)
 - [x] Al final: plan, memoria y conteos de sketches al día (17 nov; **66 sketches**, 0 errores y 0 avisos con `compilar-sketches.ps1`; el plan, `hallazgos-ajuste-curso.md` y `revision-kit-arduino.md` ya tienen los conteos nuevos)
 
 ## Validaciones con el kit en la mano (V1 a V16)

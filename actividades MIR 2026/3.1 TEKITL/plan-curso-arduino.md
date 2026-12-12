@@ -92,7 +92,7 @@ Cuántas visitas habrá y cuándo es lo que **falta definir**. Si las visitas du
 - **Alumnos que faltan o se suman:** cada guía de sesión permite ponerse al corriente solo, y el repaso práctico nivela en parte.
 - **Entre visitas (opcional, sin computadora ni internet):** un reto en papel, por ejemplo dibujar el diagrama de tiempos o el esquema del circuito que se verá después.
 - **Motor:** la visita 3 empieza con el motor. Hay tiempo antes de esa fecha para resolver el consumo (V1, sección 11).
-- **Preparación:** ya están las guías de las **16 sesiones** (`curso-arduino/guias/S01-*.md` a `S13-*.md` y `S14-16-proyecto-final.md`), con dos diagramas por circuito: protoboard (para armar) y cableado con colores de cable (para entender). La sesión 3 agrega diagramas de pull-up, rebote y estados; la 4, de zumbadores, frecuencia, `for`, el módulo PIR, su señal en el tiempo y los estados de la alarma; la 5, del potenciómetro, de volts a números, del Serial Plotter, del PWM y de `map`; la 6, del divisor con la fotorresistencia, el umbral y la retroalimentación; la 7, de los pulsos del servo; la 8, del eco y los estados de la barrera; la 9 (versión con LED), del transistor y la zona muerta; la 10, del termistor y el DHT11; la 11, de la pantalla; la 12, del lazo de control y la histéresis; la 13, de la calibración y los niveles del tinaco. Las **14 a 16** son hojas imprimibles (diseño, pruebas, exhibición con rúbrica, entrega y cierre), un banco de siete retos con mapa de reutilización, mapa de pines y tabla de pines por reto cuando hay pantalla, y la plantilla `sketches/Proyecto_plantilla/`. Falta que Miguel las practique y dé retroalimentación (sesión por sesión; el avance está en `progreso-practica-miguel.md`).
+- **Preparación:** ya están las guías de las **16 sesiones** (`curso-arduino/guias/S01-*.md` a `S13-*.md` y `S14-16-proyecto-final.md`), con dos diagramas por circuito: protoboard (para armar) y cableado con colores de cable (para entender). La sesión 3 agrega diagramas de pull-up, rebote y estados; la 4, de zumbadores, frecuencia, `for`, el módulo PIR, su señal en el tiempo y los estados de la alarma; la 5, del potenciómetro, de volts a números, del Serial Plotter, del PWM y de `map`; la 6, del divisor con la fotorresistencia, el umbral y la retroalimentación; la 7, de los pulsos del servo; la 8, del eco y los estados de la barrera; la 9 (versión con LED), del transistor y la zona muerta; la 10, del termistor y el DHT11; la 11, de la pantalla; la 12, del lazo de control y la histéresis; la 13, de la calibración y los niveles del tinaco. Las **14 a 16** son hojas imprimibles (diseño, pruebas, exhibición con rúbrica, entrega y cierre), un banco de siete retos con mapa de reutilización, mapa de pines y tabla de pines por reto cuando hay pantalla, y la plantilla `sketches/S14-001-Proyecto_plantilla/`. Falta que Miguel las practique y dé retroalimentación (sesión por sesión; el avance está en `progreso-practica-miguel.md`).
 
 ## 4. Escalera de conceptos
 
@@ -121,7 +121,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 1 · Hola, Arduino
 - **Objetivo:** subir un programa a la placa y encender un LED externo.
-- **Prácticas:** P01 `Archivo → Ejemplos → 01.Basics → Blink` (sin cables: prueba placa, cable y puerto). P02 `P02_led_parpadeo`.
+- **Prácticas:** P01 `Archivo → Ejemplos → 01.Basics → Blink` (sin cables: prueba placa, cable y puerto). P02 `S01-001-P02_led_parpadeo`.
 - **Teoría:** circuito cerrado; polaridad del LED; por qué la resistencia (5 V − 2 V ÷ 220 Ω ≈ 14 mA); filas y rieles del protoboard. *Word, cap. 1 y 2.*
 - **Retos:** LED fijo (quitar el contenido de `loop`), parpadeo rápido y lento, señal de SOS.
 - **Rompe y arregla:** el cable de señal en el pin 7 en lugar del 8: el LED no parpadea y el equipo relaciona el número del código con el pin físico. **No se planea el LED al revés:** el datasheet del kit da 5 V como máximo en inversa y el pin entrega 5 V, sin margen.
@@ -130,7 +130,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 2 · Luces con tiempos
 - **Objetivo:** controlar varias salidas y cambiar el comportamiento modificando un solo número.
-- **Prácticas:** `P03_dos_led_alternados` (variable `tiempoEncendido`) · `P04_semaforo` (constantes y la función `luces`).
+- **Prácticas:** `S02-001-P03_dos_led_alternados` (variable `tiempoEncendido`) · `S02-002-P04_semaforo` (constantes y la función `luces`).
 - **Teoría:** variable = caja con nombre; constante; ejecución en orden; «un cambio, un solo lugar». *Word, cap. 3.*
 - **Retos:** tiempos distintos por color; verde que parpadea antes del amarillo; dibujar el diagrama de tiempos en el cuaderno antes de programar.
 - **Rompe y arregla:** el instructor quita un `;` o cambia un nombre; el equipo aprende a leer el mensaje rojo del IDE.
@@ -138,18 +138,18 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 3 · Botones
 - **Objetivo:** leer una entrada y recordar un estado (tu ejemplo 3: prender y apagar con un botón apoyado en variables).
-- **Prácticas:** `P05_boton_led` (enciende mientras se presiona) · `P06_boton_toggle` (un toque enciende, otro apaga; cuenta pulsaciones en el Monitor Serie).
+- **Prácticas:** `S03-001-P05_boton_led` (enciende mientras se presiona) · `S03-002-P06_boton_toggle` (un toque enciende, otro apaga; cuenta pulsaciones en el Monitor Serie).
 - **Teoría:** entrada vs salida; pull-up y lógica «invertida»; `if/else`; variable de estado; rebote de contactos. *Word, cap. 3 («Controlar el LED mediante un botón» y «Probar, observar y corregir»).*
-- **Retos:** LED amarillo opuesto al rojo (`P05_dos_led_opuestos`); quitar el antirrebote y ver qué pasa; parpadear 3 veces cada 5 pulsaciones (`P06_parpadeo_cada_5`). **Reto de cierre:** semáforo con botón para peatones (`P06_semaforo_con_boton`), que une las sesiones 2 y 3 y responde a la pregunta con que cierra la sesión 2. La ampliación `X02_semaforo_peatonal` (con `millis()`, sesión 11) y `X01_dado_leds` quedan para más adelante.
+- **Retos:** LED amarillo opuesto al rojo (`S03-003-P05_dos_led_opuestos`); quitar el antirrebote y ver qué pasa; parpadear 3 veces cada 5 pulsaciones (`S03-004-P06_parpadeo_cada_5`). **Reto de cierre:** semáforo con botón para peatones (`S03-005-P06_semaforo_con_boton`), que une las sesiones 2 y 3 y responde a la pregunta con que cierra la sesión 2. La ampliación `X02_semaforo_peatonal` (con `millis()`, sesión 11) y `X01_dado_leds` quedan para más adelante.
 - **Rompe y arregla:** (a) quitar el cable de GND del botón: el LED nunca enciende; (b) `=` en lugar de `==`: error `lvalue required as left operand of assignment`; (c) `INPUT` en lugar de `INPUT_PULLUP`: pin flotante, LED errático (no probado en placa). **Se cambió el fallo «botón girado 90°, siempre presionado»:** qué patas del botón van unidas por dentro depende de cómo venga el botón (la hoja de datos dice que las de lado a lado del canal; sin comprobar con el botón real), así que ese fallo no es predecible. En su lugar el circuito se arma con los dos cables en patas **opuestas (diagonal)**, que funciona con cualquiera de las dos formas.
 - **Evidencia:** foto o captura del Monitor Serie mostrando las pulsaciones.
 - **Guía de práctica con diagramas:** `curso-arduino/guias/S03-botones.md` (protoboard, cableado, patas del botón, pull-up, rebote y estados).
 
 ### Sesión 4 · Sonido y alarma de movimiento
 - **Objetivo:** producir sonido, repetir con `for`, usar un sensor digital y combinarlo con lo anterior.
-- **Prácticas:** `P07a_zumbador_activo` (empieza con el paso 0: retirar el LED amarillo y el verde) · `P07b_zumbador_notas` (zumbador pasivo con 220 Ω en serie y `tone`) · `P08a_pir_monitor` (ver al sensor en el Monitor Serie: calentamiento, retardo, bloqueo) · `P08_alarma_pir` (botón que arma, PIR que detecta, sirena).
+- **Prácticas:** `S04-001-P07a_zumbador_activo` (empieza con el paso 0: retirar el LED amarillo y el verde) · `S04-002-P07b_zumbador_notas` (zumbador pasivo con 220 Ω en serie y `tone`) · `S04-003-P08a_pir_monitor` (ver al sensor en el Monitor Serie: calentamiento, retardo, bloqueo) · `S04-004-P08_alarma_pir` (botón que arma, PIR que detecta, sirena).
 - **Teoría:** el sonido es vibración y la frecuencia decide la nota; el PIR se lee como un botón, pero según el fabricante necesita casi un minuto para inicializarse (con falsas detecciones mientras tanto). **PIR** significa *Passive InfraRed* (infrarrojo pasivo): detecta los cambios de calor infrarrojo que emite un cuerpo al moverse frente a él; es «pasivo» porque no emite nada, solo «escucha».
-- **Retos:** `for` en los pitidos (`P07a_pitidos_con_for`); timbre de puerta y código secreto; sirena con `for` (`P07b_sirena_for`); «Cumpleaños feliz» (`P07b_cumpleanos`); tiempo de salida y desarme con 3 pulsaciones (`P08_alarma_completa`, que además hace que la sirena no bloquee el programa).
+- **Retos:** `for` en los pitidos (`S04-005-P07a_pitidos_con_for`); timbre de puerta y código secreto; sirena con `for` (`S04-006-P07b_sirena_for`); «Cumpleaños feliz» (`S04-007-P07b_cumpleanos`); tiempo de salida y desarme con 3 pulsaciones (`S04-008-P08_alarma_completa`, que además hace que la sirena no bloquee el programa).
 - **Rompe y arregla:** cable del zumbador en el pin 11 (no suena); `i <= 3` (cuatro pitidos, sin mensaje de error); errores del IDE dentro del `for` (`;` que falta, nombre mal escrito, llave que falta, con los mensajes comprobados compilando); P07a con el pasivo conectado (solo clics, seguro por la resistencia); cable OUT del PIR en el pin 6 (la alarma nunca suena); retardo del PIR al tope largo (la sirena se repite). **No se planta ningún fallo que deje el pasivo sin su resistencia.** Se cambió el fallo «el PIR no responde porque no se esperó el calentamiento»: depende del azar. El calentamiento se **observa y se mide** en P08a.
 - **Evidencia:** captura del Monitor Serie con detecciones del PIR y el retardo medido; alarma que se arma, detecta y se desarma.
 - **Cuidado:** sonidos cortos; el zumbador **pasivo** es el que cambia de tono con `tone`. **El pasivo (16 Ω según su hoja de datos) lleva una resistencia de 220 Ω en serie:** sin ella pediría unos 310 mA y un pin aguanta 40 mA. El activo (menos de 25 mA) va directo al pin. El PIR se alimenta con 5 V: se leen las letras de sus patas antes de conectarlo (VCC y GND al revés pueden dañarlo). P16 y P25 usan el mismo zumbador y su encabezado ya pide la resistencia.
@@ -158,9 +158,9 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 5 · Perilla y brillo
 - **Objetivo:** pasar de HIGH/LOW a una escala de valores y, de ahí, a un brillo intermedio.
-- **Prácticas:** **Paso 0** (repaso de la visita 2: el LED de P02 en el **pin 9**, el del `~`) · `P09_perilla_serie` (0–1023 y volts en el Monitor Serie) · `P09a_perilla_plotter` (la misma lectura como gráfica en el Serial Plotter) · `P10a_pwm_a_mano` (PWM con `delay` para ver cómo se logra un brillo intermedio) · `P10_perilla_brillo` (`map` y PWM). **P09a y P10a son ampliaciones:** sin ellas la sesión cabe en unos 95 minutos.
+- **Prácticas:** **Paso 0** (repaso de la visita 2: el LED de P02 en el **pin 9**, el del `~`) · `S05-001-P09_perilla_serie` (0–1023 y volts en el Monitor Serie) · `S05-002-P09a_perilla_plotter` (la misma lectura como gráfica en el Serial Plotter) · `S05-003-P10a_pwm_a_mano` (PWM con `delay` para ver cómo se logra un brillo intermedio) · `S05-004-P10_perilla_brillo` (`map` y PWM). **P09a y P10a son ampliaciones:** sin ellas la sesión cabe en unos 95 minutos.
 - **Teoría:** señal analógica vs digital; divisor de voltaje; 1024 niveles; qué hace el PWM (el símbolo `~`). *Word, cap. 4 y 5.*
-- **Retos:** brillo invertido (`P10_brillo_invertido`); que el LED solo encienda pasada la mitad (`P10_solo_pasada_la_mitad`: `map` con un rango parcial y un `if`; no es el umbral de la sesión 6); brillo entre 20 y 200 (`P10_rango_20_200`); otro color de LED; desafío: un LED que «respira» con `for`, donde el contador es el brillo (`P10_led_respira`).
+- **Retos:** brillo invertido (`S05-005-P10_brillo_invertido`); que el LED solo encienda pasada la mitad (`S05-006-P10_solo_pasada_la_mitad`: `map` con un rango parcial y un `if`; no es el umbral de la sesión 6); brillo entre 20 y 200 (`S05-007-P10_rango_20_200`); otro color de LED; desafío: un LED que «respira» con `for`, donde el contador es el brillo (`S05-008-P10_led_respira`).
 - **Rompe y arregla:** extremos del potenciómetro cambiados (gira al revés): se resuelve conectando distinto o con `map(…, 255, 0)`; dos soluciones, dos aprendizajes · cable del centro suelto o en A1 (la lectura «flota») · `lectura * 5 / 1023` sin los `.0` (el voltaje avanza a saltos de 1 V) · LED en el pin 8, sin `~` (solo enciende o apaga cerca de la mitad del giro, según el código de Arduino; sin probar en la placa) · `map(…, 0, 100)` (el LED nunca llega al máximo). **No se planta** un fallo que una el centro del potenciómetro con 5 V o con GND (cortocircuito al girar) ni quitar `map` (con lecturas mayores que 255 el resultado de `analogWrite` no está definido).
 - **Evidencia:** gráfica del **Serial Plotter** (líneas de lectura y brillo) al girar la perilla.
 - **Nota:** los potenciómetros del kit son de tipo trimmer (F8): se giran con un **desarmador plano pequeño que no viene en el kit** (hay que llevarlo) y la hoja de datos de uno de los modelos posibles declara solo 200 ciclos de giro. Conviene comprar perillas (sección 10). El kit llega desarmado de la visita anterior: el Paso 0 hace de repaso práctico.
@@ -168,7 +168,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 6 · Luz y decisiones
 - **Objetivo:** convertir una lectura en una decisión.
-- **Prácticas:** `P11_ldr_serie` · `P12_lampara_automatica` (el umbral se ajusta con la perilla).
+- **Prácticas:** `S06-001-P11_ldr_serie` · `S06-002-P12_lampara_automatica` (el umbral se ajusta con la perilla).
 - **Teoría:** sensor resistivo; umbral; calibración; retroalimentación (el LED que ilumina su propio sensor). *Word, cap. 5, práctica 2 y proyecto 1.*
 - **Retos:** encender a medio brillo (LED al pin 9); modo manual con botón; «botón de paro + LDR» (proyecto 3 del Word).
 - **Rompe y arregla:** el LED apuntando al LDR: el sistema parpadea; se separa o se tapa el sensor.
@@ -177,7 +177,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 7 · Servo
 - **Objetivo:** controlar un ángulo y usar una librería.
-- **Prácticas:** `P13_servo_barrido` · `P14_servo_perilla`.
+- **Prácticas:** `S07-001-P13_servo_barrido` · `S07-002-P14_servo_perilla`.
 - **Teoría:** servo (ángulo) vs motor de corriente continua (velocidad); `for`; alimentación (señal, 5 V, GND). *Word, cap. 9.*
 - **Retos:** rango de 45° a 135°; bandera de papel que saluda.
 - **Rompe y arregla:** señal en otro pin; GND sin conectar.
@@ -187,7 +187,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 8 · Distancia y barrera automática
 - **Objetivo:** integrar un sensor y dos actuadores en un sistema.
-- **Prácticas:** `P15_distancia` (en cm por el Monitor Serie) · `P16_barrera_automatica` (HC-SR04 + servo + zumbador + LED).
+- **Prácticas:** `S08-001-P15_distancia` (en cm por el Monitor Serie) · `S08-002-P16_barrera_automatica` (HC-SR04 + servo + zumbador + LED).
 - **Teoría:** tiempo de vuelo del eco; distancia = tiempo × velocidad del sonido ÷ 2; funciones que devuelven un valor. *Word, cap. 9 («barrera automática»).*
 - **Retos:** cambiar la distancia de activación; contador de vehículos; alarma si algo se queda más de 5 s.
 - **Rompe y arregla:** TRIG y ECHO intercambiados: el sensor responde «sin eco».
@@ -197,7 +197,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 ### Sesión 9 · Motor y transistor
 - **ALTO: no armar todavía.** Miguel midió con una fuente de poder que el motor «3–6 V» **funciona a partir de 0.95 A** (por aclarar: a qué voltaje y si es corriente de arranque o con el aspa girando). Si ese es su consumo, el circuito de esta sesión queda **fuera de especificación**: el PN2222 soporta 600 mA, el módulo de fuente 700 mA y el adaptador de 9 V entrega 1 A en total. Opciones en la sección 11 (V1). Mientras tanto, la guía de la sesión (`S09-transistor-y-motor.md`) se hace **con un LED** en lugar del motor (con una tabla del circuito del motor para cuando se destrabe); el «actuador controlado con perilla» ya se vio con el servo (P13 y P14). Los sketches P17, P18 y P23 ya llevan un aviso en el encabezado.
 - **Objetivo:** mover una carga de potencia desde un pin que no la aguanta, y controlar su velocidad (tu ejemplo 4).
-- **Prácticas:** `P17_motor_boton` · `P18_motor_perilla`.
+- **Prácticas:** `S09-001-P17_motor_boton` · `S09-002-P18_motor_perilla`.
 - **Teoría:** un pin entrega ~20 mA y el motor pide cientos; el transistor como interruptor (emisor, base, colector); diodo de protección; fuente externa y GND común. **El Word no cubre este tema: capítulo nuevo.**
 - **Antes de energizar (el instructor revisa cada equipo):** pinout del PN2222 (1 emisor, 2 base, 3 colector), diodo con la raya hacia +5 V, GND común, módulo de fuente con el + en el riel rojo, jumper en 5 V.
 - **Retos:** medir desde qué valor de PWM arranca el motor y ajustar `UMBRAL_ARRANQUE`; encendido con un toque (como la sesión 3); girar 3 s y detenerse.
@@ -209,7 +209,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 10 · Temperatura
 - **Objetivo:** medir una magnitud con dos sensores distintos y compararlos.
-- **Prácticas:** `P19_termistor_celsius` · `P20_dht11` (temperatura y humedad).
+- **Prácticas:** `S10-001-P19_termistor_celsius` · `S10-002-P20_dht11` (temperatura y humedad).
 - **Teoría:** NTC: la resistencia baja al subir la temperatura y no es lineal (la ecuación se usa como caja negra); sensor analógico vs sensor digital; precisión y resolución; calibrar contra un termómetro. *Word, cap. 10 (se cambia el TMP36 por el termistor).*
 - **Retos:** LED que enciende a 30 °C; tabla de temperatura cada minuto durante la clase; diferencia entre los dos sensores.
 - **Rompe y arregla:** termistor sin resistencia fija: el programa avisa «revisa la conexión».
@@ -218,7 +218,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 11 · Pantalla LCD
 - **Objetivo:** mostrar datos al usuario sin computadora.
-- **Prácticas:** `P21_lcd_hola` · `P22_estacion_clima` (DHT11 + LCD).
+- **Prácticas:** `S11-001-P21_lcd_hola` · `S11-002-P22_estacion_clima` (DHT11 + LCD).
 - **Teoría:** librerías; modo de 4 bits; contraste; la pantalla no muestra acentos. *Word, cap. 10.*
 - **Retos:** nombre del equipo en pantalla; alternar mensajes; LED si la humedad pasa de 70 %.
 - **Rompe y arregla:** contraste en cero (pantalla «vacía»), el fallo más común.
@@ -228,7 +228,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 12 · Ventilador automático *(integración)*
 - **Objetivo:** construir un sistema completo: medir, comparar, actuar. **Reemplaza al «Proyecto 7: Ventilador» del PowerPoint.**
-- **Práctica:** `P23_ventilador_automatico` (termistor + perilla de límite + LCD + motor con transistor). **Depende de la sesión 9:** hasta resolver el motor, el «ventilador» puede ser un LED; la lógica (histéresis) es la misma.
+- **Práctica:** `S12-001-P23_ventilador_automatico` (termistor + perilla de límite + LCD + motor con transistor). **Depende de la sesión 9:** hasta resolver el motor, el «ventilador» puede ser un LED; la lógica (histéresis) es la misma.
 - **Teoría:** lazo de control; histéresis (por qué no se apaga exactamente donde se enciende); variable de estado. *Word, cap. 6 y 10.*
 - **Prueba:** límite 1–2 °C sobre la temperatura ambiente, calentar el termistor con los dedos, soltar y esperar.
 - **Retos:** probar la lógica con un LED en lugar del motor; velocidad proporcional a la temperatura; aviso con zumbador sobre 35 °C.
@@ -238,7 +238,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
 
 ### Sesión 13 · Campo y agua
 - **Objetivo:** calibrar un sensor con datos reales y convertirlo en un aviso útil.
-- **Prácticas:** `P24_humedad_suelo` (semáforo de humedad) · `P25_nivel_agua` (modelo de tinaco).
+- **Prácticas:** `S13-001-P24_humedad_suelo` (semáforo de humedad) · `S13-002-P25_nivel_agua` (modelo de tinaco).
 - **Actividad:** «medimos nuestra tierra»: cada equipo trae tierra de macetas o del patio y anota lecturas en seco, húmeda y en agua.
 - **Teoría:** una medición solo significa algo después de calibrarla; porcentaje con `map` y `constrain`; las sondas se corroen.
 - **Retos:** bomba simulada con motor (P17 + P25 con histéresis); registro de lecturas a lo largo de un día.
@@ -260,7 +260,7 @@ Cada ficha trae: objetivo, prácticas con su sketch, teoría breve (≈15 min), 
   6. **Semáforo peatonal:** `X02` mejorado con sensor de luz que regule el brillo.
   7. **Reto libre**, con aprobación del instructor.
 - **Componentes de ampliación** para equipos adelantados (código en `kit-arduino/Code/`): alarma de gas MQ-2 (lección 30; **solo con el instructor**, el sensor se calienta), sensor de sonido (27), lector RFID (29), reloj RTC (26), matriz LED (22), joystick (12), control remoto IR (15, con el IRremote del zip del kit), motor a pasos (16 y 28).
-- **Guía de práctica:** `curso-arduino/guias/S14-16-proyecto-final.md` (reglas, plan de las tres sesiones, banco de siete retos con versión mínima y completa, mapa de reutilización y de pines, pines por reto con pantalla, hojas imprimibles A a D y la plantilla `sketches/Proyecto_plantilla/`).
+- **Guía de práctica:** `curso-arduino/guias/S14-16-proyecto-final.md` (reglas, plan de las tres sesiones, banco de siete retos con versión mínima y completa, mapa de reutilización y de pines, pines por reto con pantalla, hojas imprimibles A a D y la plantilla `sketches/S14-001-Proyecto_plantilla/`).
 
 ## 6. Cómo se organiza una sesión de 2 horas
 
@@ -329,7 +329,7 @@ Todo sale del kit. Los componentes se cuentan al iniciar cada sesión.
 | 11 | LCD1602, potenciómetro (contraste) y **desarmador plano pequeño**, resistencia de **100 Ω** (luz de fondo; el kit trae 10), DHT11 (3 cables M-F) |
 | 12 | LCD1602, termistor, 10 kΩ, **2 potenciómetros (contraste y límite)**, LED y 220 Ω (el «ventilador» mientras el motor siga bloqueado; con el motor: PN2222, 1N4007, 330 Ω y módulo de fuente) |
 | 13 | Sensor de humedad de suelo, sensor de nivel de agua (cables M-F), 3 LED, 4 resistencias 220 Ω (3 LED y el zumbador pasivo), zumbador pasivo; **vasos con agua, tierra y una maceta** (no vienen en el kit) |
-| 14 a 16 | Todo lo anterior; las **hojas A a D** impresas (una por equipo); la plantilla `Proyecto_plantilla` copiada a cada computadora |
+| 14 a 16 | Todo lo anterior; las **hojas A a D** impresas (una por equipo); la plantilla `S14-001-Proyecto_plantilla` copiada a cada computadora |
 
 **Compras que valen la pena (opcionales):**
 1. **Potenciómetros de 10 kΩ con perilla** (unos 12; dos por kit). Los del kit son trimmer (F8) y, además, la sesión 12 usa los dos del kit a la vez.

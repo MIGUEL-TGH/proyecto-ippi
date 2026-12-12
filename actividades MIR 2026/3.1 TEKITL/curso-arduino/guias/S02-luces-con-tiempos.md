@@ -2,7 +2,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas y las fichas de los alumnos)
 **Prácticas:** P03 Dos LED que se alternan (≈35 min) · P04 Semáforo (≈45 min). Los tiempos son estimados: anota los reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/P03_dos_led_alternados/` · `P04_semaforo/` · soluciones de retos: `P03_dos_tiempos/` y `P04_verde_parpadea/`
+**Sketches:** `curso-arduino/sketches/S02-001-P03_dos_led_alternados/` · `S02-002-P04_semaforo/` · soluciones de retos: `S02-003-P03_dos_tiempos/` y `S02-004-P04_verde_parpadea/`
 **Idea nueva de la sesión:** un dato que puede cambiar se guarda en una **variable** (o una **constante**) con nombre, para cambiarlo en un solo lugar; y varias órdenes que se repiten se juntan en una **función**.
 
 ## Cómo leer los diagramas de esta sesión
@@ -77,7 +77,7 @@ Cada LED tiene su propio pin y su propia resistencia (rojo en el 8, amarillo en 
 
 ### Código
 
-Abre `curso-arduino/sketches/P03_dos_led_alternados/P03_dos_led_alternados.ino` (**Archivo → Abrir**), presiona **Subir** y observa.
+Abre `curso-arduino/sketches/S02-001-P03_dos_led_alternados/S02-001-P03_dos_led_alternados.ino` (**Archivo → Abrir**), presiona **Subir** y observa.
 
 Lo que hay que leer con el grupo:
 
@@ -98,7 +98,7 @@ Los LED rojo y amarillo se alternan: uno se enciende medio segundo mientras el o
 ### Modifica (retos)
 
 1. **Básico:** cambia `tiempoEncendido` a **200** y luego a **1500**. ¿Cuántas líneas tuviste que tocar? (una)
-2. **Medio:** haz que el LED rojo dure **300 ms** y el amarillo **900 ms**. Pista: una sola variable ya no alcanza; necesitas dos. *Solución del instructor: `sketches/P03_dos_tiempos/`.*
+2. **Medio:** haz que el LED rojo dure **300 ms** y el amarillo **900 ms**. Pista: una sola variable ya no alcanza; necesitas dos. *Solución del instructor: `sketches/S02-003-P03_dos_tiempos/`.*
 3. **Desafío (opcional):** agrega un tercer LED y haz que se enciendan uno por uno. Esto es lo que se hace en P04.
 
 ### Rompe y arregla
@@ -165,7 +165,7 @@ Sobre el protoboard quedan, de izquierda a derecha, el **verde (pin 10)**, el **
 
 ### Código
 
-Abre `curso-arduino/sketches/P04_semaforo/P04_semaforo.ino`, sube y observa. Lo que hay que leer con el grupo:
+Abre `curso-arduino/sketches/S02-002-P04_semaforo/S02-002-P04_semaforo.ino`, sube y observa. Lo que hay que leer con el grupo:
 
 ```cpp
 void luces(int rojo, int amarillo, int verde) {
@@ -186,7 +186,7 @@ Verde 4 segundos, amarillo 1.5 segundos, rojo 4 segundos, y vuelve a empezar.
 ### Modifica (retos)
 
 1. **Básico:** cambia los tiempos para que el **rojo dure el doble que el verde**. (Solo se cambian las constantes `TIEMPO_...`.)
-2. **Medio:** que el **verde parpadee 3 veces** antes de pasar al amarillo. Con lo que saben hasta ahora se resuelve repitiendo líneas (son seis llamadas a `luces`). *Solución del instructor: `sketches/P04_verde_parpadea/`.* En la Sesión 4 aprenderán `for`, que evita copiar y pegar: dilo en voz alta al terminar este reto.
+2. **Medio:** que el **verde parpadee 3 veces** antes de pasar al amarillo. Con lo que saben hasta ahora se resuelve repitiendo líneas (son seis llamadas a `luces`). *Solución del instructor: `sketches/S02-004-P04_verde_parpadea/`.* En la Sesión 4 aprenderán `for`, que evita copiar y pegar: dilo en voz alta al terminar este reto.
 3. **Desafío en papel (se hace antes de programar):** dibuja en el cuaderno el diagrama de tiempos del semáforo, con una línea para cada color y el tiempo en el eje horizontal. Después compara con el comportamiento real.
 
 ### Rompe y arregla

@@ -4,7 +4,7 @@
 
 **Guía de práctica para el instructor** (de aquí saldrán después las láminas, las hojas imprimibles y las fichas de los alumnos)
 **Tiempos estimados (3 sesiones de 120 min):** Sesión 14 · apertura 5 · presentación del proyecto y de los retos 10 · hoja de diseño 30 · revisión previa del instructor 5 · armado y primera versión 60 · cierre 10. Sesión 15 · apertura y rearmado 20 · definir las 3 pruebas 15 · probar y corregir 55 · documentar 20 · ensayo del guion 10. Sesión 16 · últimas pruebas 15 · exhibición 50 (seis equipos, 5 min + 2 de preguntas) · rúbrica y comentarios 15 · cierre del curso 15 · desarmar y contar el inventario 25. Anota los tiempos reales en la tabla del final.
-**Sketches:** `curso-arduino/sketches/Proyecto_plantilla/` (la estructura del proyecto) y, para cada reto, los sketches de las sesiones anteriores que se juntan (tabla del **mapa de reutilización**).
+**Sketches:** `curso-arduino/sketches/S14-001-Proyecto_plantilla/` (la estructura del proyecto) y, para cada reto, los sketches de las sesiones anteriores que se juntan (tabla del **mapa de reutilización**).
 **Ideas nuevas de las sesiones:** pasar de **seguir instrucciones** a **diseñar** (problema → entradas, proceso, salidas → componentes y pines); **juntar** partes de varios programas sin que choquen sus pines ni sus nombres; **probar con criterio** (decir de antemano qué debe pasar y con qué número) y **mejorar en ciclos**; y **explicar** lo que se hizo a otras personas. Es la **segunda mitad de la visita 4**: el día 1 son las Sesiones 13 y 14; el día 2, las 15 y 16. **Cierra el curso.**
 
 ## Cómo leer esta guía
@@ -15,7 +15,7 @@
 | **Banco de retos** y **mapa de reutilización** | Los siete retos, sus versiones (mínima y completa) y de qué sketches parte cada uno |
 | **Mapa de pines**, **Pines por reto** y **cómo juntar dos sketches** | Evitar los choques de pines y de nombres al combinar programas; qué pin cambia en cada reto cuando hay pantalla |
 | **Hoja A · Diseño** · **Hoja B · Pruebas** · **Hoja C · Exhibición y rúbrica** · **Hoja D · Entrega y cierre** | Hojas **para imprimir** (una por equipo); todas se llenan a mano |
-| **La plantilla** (`Proyecto_plantilla`) | Un esqueleto que ya funciona y que cada equipo cambia pieza por pieza |
+| **La plantilla** (`S14-001-Proyecto_plantilla`) | Un esqueleto que ya funciona y que cada equipo cambia pieza por pieza |
 
 ## Reglas del proyecto
 
@@ -81,13 +81,13 @@ Siete ideas. **Todas usan lo visto en el curso.** «Mínima» es la que se arma 
 
 | # | Versión mínima | Versión completa (se le agrega) | Sketches del curso que se juntan |
 |---|---|---|---|
-| 1 | Sensor de suelo y semáforo, calibrados con **la maceta del equipo** | + zumbador que avise cuando esté seca; + pantalla con el porcentaje y el estado; + botón para silenciar | `P24_humedad_suelo` · `P24_zumbador_seco` · `P21_lcd_hola` (la pantalla) |
-| 2 | Sensor de nivel, semáforo y pitido de nivel bajo | + «bomba» con histéresis (se enciende abajo y se apaga arriba); + pantalla con el nivel | `P25_nivel_agua` · `P25_bomba_simulada` · `P21_lcd_hola` |
-| 3 | PIR, botón, LED y sirena | + tiempo de salida y código de desarme; + pantalla con **ARMADA / DESARMADA / ALARMA** | `P08_alarma_pir` · `P08_alarma_completa` · `P21_lcd_hola` |
-| 4 | DHT11 y un LED que se enciende sobre un límite fijo | + perilla del límite; + **histéresis de 2 °C**; + pantalla con T, humedad, límite y estado | `P22_estacion_clima` · `P23_ventilador_automatico` (la estructura de control) |
-| 5 | Barrera automática (HC-SR04 y servo) | + contador de vehículos en la pantalla; + «cupo»: al llegar a N vehículos, luz roja y la barrera **no abre** | `P16_barrera_automatica` · `P16_contador_vehiculos` · `P21_lcd_hola` |
-| 6 | Semáforo con botón del peatón | + el sensor de luz regula el **brillo** de los LED (más luz, más brillo); + pitido durante el verde peatonal | `P06_semaforo_con_boton` · `P12_lampara_automatica` (la lectura de luz y `analogWrite`) |
-| 7 | Lo que acuerden con el instructor | | `Proyecto_plantilla` |
+| 1 | Sensor de suelo y semáforo, calibrados con **la maceta del equipo** | + zumbador que avise cuando esté seca; + pantalla con el porcentaje y el estado; + botón para silenciar | `S13-001-P24_humedad_suelo` · `S13-003-P24_zumbador_seco` · `S11-001-P21_lcd_hola` (la pantalla) |
+| 2 | Sensor de nivel, semáforo y pitido de nivel bajo | + «bomba» con histéresis (se enciende abajo y se apaga arriba); + pantalla con el nivel | `S13-002-P25_nivel_agua` · `S13-004-P25_bomba_simulada` · `S11-001-P21_lcd_hola` |
+| 3 | PIR, botón, LED y sirena | + tiempo de salida y código de desarme; + pantalla con **ARMADA / DESARMADA / ALARMA** | `S04-004-P08_alarma_pir` · `S04-008-P08_alarma_completa` · `S11-001-P21_lcd_hola` |
+| 4 | DHT11 y un LED que se enciende sobre un límite fijo | + perilla del límite; + **histéresis de 2 °C**; + pantalla con T, humedad, límite y estado | `S11-002-P22_estacion_clima` · `S12-001-P23_ventilador_automatico` (la estructura de control) |
+| 5 | Barrera automática (HC-SR04 y servo) | + contador de vehículos en la pantalla; + «cupo»: al llegar a N vehículos, luz roja y la barrera **no abre** | `S08-002-P16_barrera_automatica` · `S08-003-P16_contador_vehiculos` · `S11-001-P21_lcd_hola` |
+| 6 | Semáforo con botón del peatón | + el sensor de luz regula el **brillo** de los LED (más luz, más brillo); + pitido durante el verde peatonal | `S03-005-P06_semaforo_con_boton` · `S06-002-P12_lampara_automatica` (la lectura de luz y `analogWrite`) |
+| 7 | Lo que acuerden con el instructor | | `S14-001-Proyecto_plantilla` |
 
 **Antes de armar con pantalla:** la pantalla ocupa los pines 7 a 12 y casi todos los programas del curso usan alguno de ellos. Los pines nuevos de cada reto están en la sección **Pines por reto** (más abajo); hay que mirarla **antes de llenar la Hoja A**.
 
@@ -131,18 +131,18 @@ Lo que **usó cada sesión** y lo que **queda libre cuando se usa la pantalla LC
 3. **El servo y los pines 9 y 10.** La biblioteca `Servo` le quita el PWM a los pines **9 y 10**. Si se usa servo, el PWM va en 3, 5 o 6. El servo puede ir en **cualquier pin**.
 4. **`tone()` y los pines 3 y 11.** `tone()` interfiere con el PWM de esos dos pines, y **solo suena un tono a la vez**. Si hay zumbador y LED con brillo, el brillo va en un pin con ~ que `tone()` no toque: **5, 6, 9 o 10** sin pantalla, y solo **5 o 6** con pantalla (el 9, el 10 y el 11 son de la pantalla).
 5. **El DHT11 de este curso solo funciona en A0 a A5.** Su código usa el puerto C: se cambia `#define DHT11_PIN 0` (A0) por 1 (A1), 2 (A2)… No funciona en los pines digitales 2 a 13.
-6. **`delay()` largo bloquea todo.** Mientras dura, el programa no lee ni el botón ni el sensor. Se usan esperas cortas (medio segundo como máximo) o `millis()` (Sesión 11 y `P08_alarma_completa`).
+6. **`delay()` largo bloquea todo.** Mientras dura, el programa no lee ni el botón ni el sensor. Se usan esperas cortas (medio segundo como máximo) o `millis()` (Sesión 11 y `S04-008-P08_alarma_completa`).
 7. **El 5 V y el GND son comunes.** Todo el proyecto comparte los rieles. Si la **pantalla parpadea** o **la placa se reinicia** cuando se mueve el servo, falta corriente del USB (V9): se prueba sin el servo o con otro cable USB.
 8. **El motor sigue bloqueado** (V1): la carga es un **LED con 220 Ω**.
-9. **Escribe en la pantalla solo cuando algo cambió.** `lcd.clear()` en cada vuelta hace que la pantalla **parpadee**. Se escribe en una posición fija (`lcd.setCursor`) y se sobrescribe con espacios, como en `P22_estacion_clima`, o solo cuando cambia el estado (por ejemplo, de ARMADA a ALARMA). Cada `lcd.print` tarda un poco: en un programa con vuelta de 10 ms, como `P08_alarma_completa`, escribir en cada vuelta la alarga.
+9. **Escribe en la pantalla solo cuando algo cambió.** `lcd.clear()` en cada vuelta hace que la pantalla **parpadee**. Se escribe en una posición fija (`lcd.setCursor`) y se sobrescribe con espacios, como en `S11-002-P22_estacion_clima`, o solo cuando cambia el estado (por ejemplo, de ARMADA a ALARMA). Cada `lcd.print` tarda un poco: en un programa con vuelta de 10 ms, como `S04-008-P08_alarma_completa`, escribir en cada vuelta la alarga.
 
 ## Pines por reto
 
-Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programas del curso que se juntan con ella tienen pines que chocan. **Solo se mueve lo que choca.** En cada tabla, «Pin en el curso» es el del sketch original y «Pin en el proyecto» es el que se usa al juntarlo con `P21_lcd_hola`. En el código se cambia **un solo número**, el de la constante de arriba (por ejemplo, `const int LED_ROJO = 4;`): el resto del programa usa el nombre y no hay que tocarlo.
+Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programas del curso que se juntan con ella tienen pines que chocan. **Solo se mueve lo que choca.** En cada tabla, «Pin en el curso» es el del sketch original y «Pin en el proyecto» es el que se usa al juntarlo con `S11-001-P21_lcd_hola`. En el código se cambia **un solo número**, el de la constante de arriba (por ejemplo, `const int LED_ROJO = 4;`): el resto del programa usa el nombre y no hay que tocarlo.
 
 **Cómo se comprobaron.** Se armó en código la **versión completa** de cada reto con estos pines. Los seis compilan para Arduino UNO sin errores ni avisos, y un verificador revisó que no haya pines repetidos, que no se use el 0 ni el 1, que todo `analogWrite` esté en un pin con ~ y que `tone()` y `Servo` no le quiten el PWM. **No se probaron con cables ni en la placa** (V8, V9 y V13 siguen pendientes). Son combinaciones del instructor: no están en `sketches/`, para que cada equipo arme la suya.
 
-**Reto 1 · Aviso de riego** (`P24_zumbador_seco` + `P21_lcd_hola`)
+**Reto 1 · Aviso de riego** (`S13-003-P24_zumbador_seco` + `S11-001-P21_lcd_hola`)
 
 | Pieza | Pin en el curso | Pin en el proyecto |
 |---|---|---|
@@ -156,7 +156,7 @@ Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programa
 
 *Quedan libres:* 13 y A1 a A5.
 
-**Reto 2 · Tinaco con alarma y bomba simulada** (`P25_nivel_agua` + `P25_bomba_simulada` + `P21_lcd_hola`)
+**Reto 2 · Tinaco con alarma y bomba simulada** (`S13-002-P25_nivel_agua` + `S13-004-P25_bomba_simulada` + `S11-001-P21_lcd_hola`)
 
 | Pieza | Pin en el curso | Pin en el proyecto |
 |---|---|---|
@@ -168,7 +168,7 @@ Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programa
 
 *Nota:* el 5 lo ocupa ahora el LED amarillo, por eso la «bomba» pasa al 13. El LED integrado «L» de la placa se enciende junto con la «bomba» (es el mismo pin). *Quedan libres:* 2 y A1 a A5.
 
-**Reto 3 · Alarma de casa** (`P08_alarma_pir` o `P08_alarma_completa` + `P21_lcd_hola`)
+**Reto 3 · Alarma de casa** (`S04-004-P08_alarma_pir` o `S04-008-P08_alarma_completa` + `S11-001-P21_lcd_hola`)
 
 | Pieza | Pin en el curso | Pin en el proyecto |
 |---|---|---|
@@ -180,7 +180,7 @@ Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programa
 
 *Quedan libres:* 6, 13 y A0 a A5.
 
-**Reto 4 · Termostato de invernadero o gallinero** (`P22_estacion_clima` + `P23_ventilador_automatico` + `P21_lcd_hola`)
+**Reto 4 · Termostato de invernadero o gallinero** (`S11-002-P22_estacion_clima` + `S12-001-P23_ventilador_automatico` + `S11-001-P21_lcd_hola`)
 
 | Pieza | Pin en el curso | Pin en el proyecto |
 |---|---|---|
@@ -191,7 +191,7 @@ Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programa
 
 **Ningún pin cambia.** Aquí el DHT11 reemplaza al termistor de `P23`: la temperatura llega como número entero (`byte`) y se compara igual con el límite. *Usa los dos potenciómetros del kit* (contraste y límite). *Quedan libres:* 2, 3, 4, 6, 13 y A2 a A5.
 
-**Reto 5 · Barrera de estacionamiento con contador** (`P16_barrera_automatica` + `P16_contador_vehiculos` + `P21_lcd_hola`)
+**Reto 5 · Barrera de estacionamiento con contador** (`S08-002-P16_barrera_automatica` + `S08-003-P16_contador_vehiculos` + `S11-001-P21_lcd_hola`)
 
 | Pieza | Pin en el curso | Pin en el proyecto |
 |---|---|---|
@@ -206,7 +206,7 @@ Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programa
 
 *Cambian cuatro de los cinco pines del programa del curso.* Los pines A1 a A5 también sirven como pines digitales. *Quedan libres:* A0, A2 a A5.
 
-**Reto 6 · Semáforo peatonal** (`P06_semaforo_con_boton` + `P12_lampara_automatica`; **sin pantalla**)
+**Reto 6 · Semáforo peatonal** (`S03-005-P06_semaforo_con_boton` + `S06-002-P12_lampara_automatica`; **sin pantalla**)
 
 | Pieza | Pin en el curso | Pin en el proyecto |
 |---|---|---|
@@ -220,7 +220,7 @@ Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programa
 
 *Solo cambia el rojo*, porque necesita ~ para regular el brillo y el 8 no lo tiene. Los tres LED quedan en 5, 9 y 10, que conservan el PWM aunque suene el zumbador. Con el reto 6 **sin** pantalla sobran 3, 4, 6, 7, 8, 11 y 13.
 
-**Reto 7 · Reto libre.** Se parte de `Proyecto_plantilla` (entrada en A0, salida en el 5). Si lleva pantalla, esos dos pines ya están libres; los demás se acomodan con las reglas del mapa de pines.
+**Reto 7 · Reto libre.** Se parte de `S14-001-Proyecto_plantilla` (entrada en A0, salida en el 5). Si lleva pantalla, esos dos pines ya están libres; los demás se acomodan con las reglas del mapa de pines.
 
 ## Cómo juntar dos sketches
 
@@ -233,9 +233,9 @@ Cuando un proyecto lleva **pantalla** (que ocupa los pines 7 a 12), los programa
 7. **Los nombres no se repiten.** Si los dos sketches tienen una variable o una función con el mismo nombre (por ejemplo `medirDistancia`), el compilador lo dice: se cambia **uno**.
 8. **Si compila pero no funciona**, se divide el problema (ver «Cómo ayudar sin resolver»): ¿llega la lectura?, ¿llega la decisión?, ¿llega la salida?
 
-## La plantilla `Proyecto_plantilla`
+## La plantilla `S14-001-Proyecto_plantilla`
 
-`curso-arduino/sketches/Proyecto_plantilla/Proyecto_plantilla.ino` es un esqueleto que **ya funciona** (con una perilla en A0 y un LED con 220 Ω en el pin 5) y que tiene las cuatro tareas del proyecto, cada una en su función:
+`curso-arduino/sketches/S14-001-Proyecto_plantilla/S14-001-Proyecto_plantilla.ino` es un esqueleto que **ya funciona** (con una perilla en A0 y un LED con 220 Ω en el pin 5) y que tiene las cuatro tareas del proyecto, cada una en su función:
 
 ```cpp
 void loop() {
@@ -451,7 +451,7 @@ Haz **un reto completo** como lo haría un equipo (por ejemplo, el 1 o el 3) y l
 | ¿La **pantalla** más los demás componentes **caben** en el protoboard sin estorbarse? ¿En cuántas columnas? | |
 | ¿La pantalla parpadea o la placa se reinicia con el servo y la pantalla juntos (V9)? | |
 | ¿Se pudo juntar los sketches sin errores de nombres repetidos? ¿Cuántas veces compiló mal antes de funcionar? | |
-| ¿Funciona `Proyecto_plantilla` tal cual (perilla en A0 y LED en el pin 5)? | |
+| ¿Funciona `S14-001-Proyecto_plantilla` tal cual (perilla en A0 y LED en el pin 5)? | |
 | Pruebas con criterio que escribiste y cuáles pasaron a la primera | |
 | ¿Alcanzan 60 minutos para armar la versión mínima? ¿Y 55 para probar y corregir? ¿Y 20 para rearmar al empezar la Sesión 15? | |
 | ¿Se entiende la **rúbrica**? ¿Algún criterio es ambiguo? | |
@@ -461,7 +461,7 @@ Haz **un reto completo** como lo haría un equipo (por ejemplo, el 1 o el 3) y l
 
 ## Para recompilar o regenerar
 
-- El sketch `Proyecto_plantilla` se verifica con `curso-arduino/compilar-sketches.ps1`, igual que los demás. Los sketches que se juntan en cada reto son los de las sesiones anteriores, **con sus pines tal como están**: al combinarlos, **los equipos cambian los pines que choquen** (tabla de **Pines por reto**).
+- El sketch `S14-001-Proyecto_plantilla` se verifica con `curso-arduino/compilar-sketches.ps1`, igual que los demás. Los sketches que se juntan en cada reto son los de las sesiones anteriores, **con sus pines tal como están**: al combinarlos, **los equipos cambian los pines que choquen** (tabla de **Pines por reto**).
 - Estas Sesiones **no tienen diagrama propio**: cada equipo hace el suyo en la Hoja A. Los diagramas de cada pieza están en las guías de las Sesiones 1 a 13.
 - **Verificado el 17 nov:** las tablas de **Pines por reto** se comprobaron armando en código la versión completa de los retos 1 a 6 con esos pines: compilan sin errores ni avisos para Arduino UNO (incluidas las que juntan `Servo` y `LiquidCrystal` o el DHT11 y la pantalla), sin pines repetidos y sin choques de PWM con `tone()` ni `Servo`. Con los pines originales del curso, la barrera del reto 5 chocaba en **cuatro** pines con la pantalla (7, 8, 9 y 12). Esas combinaciones son del instructor y no están en `sketches/`.
 - Cosas que **no** están verificadas: que seis proyectos con pantalla quepan en la visita (tiempo de armado), que el PIR, el HC-SR04, el servo y el DHT11 funcionen igual en los pines nuevos (solo cambia la constante, pero no se probó con cables), que la histéresis de 2 °C con el DHT11 baste frente al ruido real, y que los **siete retos** sean los que interesan a los docentes de la prepa. Ninguno de los sketches se ha probado en la placa.
